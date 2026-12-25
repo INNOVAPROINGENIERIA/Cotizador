@@ -1400,6 +1400,20 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 .nx li span{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:2px}
 .nx li b .pz{display:inline-block;margin-top:0;background:var(--g2);color:var(--g);border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:1px}
 @media(min-width:700px){.nx ol{grid-template-columns:repeat(3,1fr);gap:16px}}
+
+/* 30 · Autocompletar propio (funciona igual en computador, Android y iPhone) */
+.fld{position:relative}
+.i2b{overflow:visible}
+.i2h{border-radius:15px 15px 0 0}
+.acl{position:absolute;left:0;right:0;top:100%;z-index:70;margin:2px 0 0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:0 10px 28px rgba(31,42,34,.18);max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.acl[hidden]{display:none}
+.acl li{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.3;min-height:44px;display:flex;flex-direction:column;justify-content:center;color:var(--ink)}
+.acl li small{color:var(--mut);font-size:12px}
+.acl li.on,.acl li:hover{background:var(--g2)}
+.acl li.acn{color:var(--g);font-weight:600}
+.acl li.acn small{font-weight:400}
+.achint{display:block;font-size:12px;color:var(--g);margin-top:4px}
+.achint[hidden]{display:none}
 </style></head>
 <body>
 <noscript><p style="padding:16px;font:16px system-ui">Para usar el cotizador activa JavaScript en tu navegador, o abre esta página directamente en Chrome o Safari (no desde la vista previa de WhatsApp o del correo).</p></noscript>
@@ -1591,7 +1605,13 @@ var AGENDA_URL = "";
 // URL de tu Apps Script para guardar cada prospecto en Google Sheets. Vacío = no se guarda.
 var SHEETS_URL = "https://script.google.com/macros/s/AKfycbzrWoSg0zxSFcoQd6uPdQofPM9QmyVnnCRy6lgWXB4o2QLZO3jpd_VBsdUri4KgZzb_/exec"; // URL de tu Apps Script: guarda cada lead en Google Sheets
 // LEAD_ID: código único de esta visita. Todo lo que se envíe con el mismo código actualiza la MISMA fila del cliente (no duplica).
-var LEAD_ID = "L" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+var LEAD_ID = (function () {
+    // Formato: INN-AAMMDD-XXXX (iniciales de la empresa + fecha + 4 caracteres fáciles de dictar, sin 0/O ni 1/I).
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; }, c = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", r = "";
+    for (var i = 0; i < 4; i++)
+        r += c.charAt(Math.floor(Math.random() * c.length));
+    return "INN-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + r;
+})();
 // VERSION_PRECIOS: etiqueta que se guarda con cada cotización para saber con qué tarifas se calculó. Cámbiala cuando cambies precios.
 var VERSION_PRECIOS = "provisional-2026-12";
 // PLAZOS del bloque "¿Qué sigue?" del Resumen. Escribe aquí lo que quieras prometer, por ejemplo "en menos de 24 horas".
@@ -1609,7 +1629,7 @@ var PROYECTOS = [
     { n: "80 Deck Living", c: "Bogotá, Cundinamarca", k: "Bolívar" },
     { n: "Albura", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
     { n: "Allegro Reservado", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
-    { n: "Alpinia", c: "Soacha, Cundinamarca" },
+    { n: "Alpinia", c: "Soacha, Cundinamarca", k: "Marval" },
     { n: "Alsacia Arboré", c: "Bogotá, Cundinamarca", k: "Construcciones Planificadas" },
     { n: "Alsacia Parc", c: "Bogotá, Cundinamarca", k: "Construcciones Planificadas" },
     { n: "Alttanova", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
@@ -1619,11 +1639,11 @@ var PROYECTOS = [
     { n: "Boreal", c: "Bogotá, Cundinamarca", k: "Amarilo" },
     { n: "Bosques del Portal", c: "Bogotá, Cundinamarca", k: "Amarilo" },
     { n: "Buenavista Living", c: "Bogotá, Cundinamarca", k: "Bolívar" },
-    { n: "Calia", c: "Bogotá, Cundinamarca" },
+    { n: "Calia", c: "Bogotá, Cundinamarca", k: "Conconcreto" },
     { n: "Ceiba", c: "Soacha, Cundinamarca" },
     { n: "Centrik Park", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
     { n: "Centrik View", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
-    { n: "Centrix 145", c: "Bogotá, Cundinamarca" },
+    { n: "Centrix 145", c: "Bogotá, Cundinamarca", k: "Conconcreto" },
     { n: "Cerasus Danubio", c: "Bogotá, Cundinamarca" },
     { n: "Cerasus Usme", c: "Bogotá, Cundinamarca" },
     { n: "Citizen", c: "Bogotá, Cundinamarca" },
@@ -1634,14 +1654,14 @@ var PROYECTOS = [
     { n: "El Poblado", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
     { n: "Ficus", c: "Soacha, Cundinamarca" },
     { n: "Flora Los Robles", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
-    { n: "Granjas de Santa Sofía", c: "Bogotá, Cundinamarca" },
+    { n: "Granjas de Santa Sofía", c: "Bogotá, Cundinamarca", k: "Marval" },
     { n: "La Cabrera", c: "Bogotá, Cundinamarca", k: "Marval" },
     { n: "Limonar", c: "Cajicá, Cundinamarca", k: "Amarilo" },
     { n: "Madero Los Robles", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
     { n: "Mazzaro", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
     { n: "Metrópoli 30", c: "Bogotá, Cundinamarca", k: "Marval" },
     { n: "Naranjo", c: "Soacha, Cundinamarca" },
-    { n: "Nativa – Parque de las Américas", c: "Bogotá, Cundinamarca" },
+    { n: "Nativa – Parque de las Américas", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
     { n: "Navarra", c: "Bogotá, Cundinamarca", k: "Amarilo" },
     { n: "Oká 96", c: "Bogotá, Cundinamarca" },
     { n: "ParkView 145", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
@@ -1662,7 +1682,7 @@ var PROYECTOS = [
     { n: "Reserva del Parque" },
     { n: "Rivera del Valle", c: "Bogotá, Cundinamarca", k: "Amarilo" },
     { n: "Sabana Grande", c: "Funza, Cundinamarca" },
-    { n: "San Miguel II", c: "Bogotá, Cundinamarca" },
+    { n: "San Miguel II", c: "Bogotá, Cundinamarca", k: "Marval" },
     { n: "Segovia", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
     { n: "Senderos de Campo Verde", c: "Bogotá, Cundinamarca", k: "Marval" },
     { n: "Serraclara", c: "Bogotá, Cundinamarca", k: "Construcciones Planificadas" },
@@ -1676,7 +1696,25 @@ var PROYECTOS = [
     { n: "Vista Mayor", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
     { n: "Volare", c: "Mosquera, Cundinamarca", k: "Constructora Capital" },
     { n: "Zento", c: "Bogotá, Cundinamarca", k: "Ingeurbe" },
-    { n: "Zuri", c: "Bogotá, Cundinamarca" }
+    { n: "Zuri", c: "Bogotá, Cundinamarca", k: "Marval" },
+    { n: "Llano Alto 4", c: "Villavicencio, Meta", k: "Amarilo" },
+    { n: "Palma Roja", c: "Villavicencio, Meta", k: "Amarilo" },
+    { n: "Pasollano 5", c: "Villavicencio, Meta", k: "Amarilo" },
+    { n: "Prado Verde 2", c: "Villavicencio, Meta", k: "Amarilo" },
+    { n: "La Macarena", c: "Villavicencio, Meta", k: "Amarilo" },
+    { n: "Santa María del Buque", c: "Villavicencio, Meta", k: "Amarilo" },
+    { n: "Altos de Serramonte I", c: "Villavicencio, Meta", k: "Llano Hermoso" },
+    { n: "Valto", c: "Ibagué, Tolima", k: "Amarilo" },
+    { n: "Mandarino – Arboleda del Campestre", c: "Ibagué, Tolima", k: "Bolívar" },
+    { n: "Eco Hacienda Santa Cruz", c: "Ibagué, Tolima", k: "Colpatria" },
+    { n: "Valle Lindo", c: "Ibagué, Tolima" },
+    { n: "Cyma II", c: "Ibagué, Tolima" },
+    { n: "Pacifika", c: "Mosquera, Cundinamarca", k: "Constructora Capital" },
+    { n: "Magnolio", c: "Madrid, Cundinamarca", k: "Amarilo" },
+    { n: "Graia", c: "Chía, Cundinamarca" },
+    { n: "Jardines de Fontanar", c: "Cajicá, Cundinamarca", k: "Amarilo" },
+    { n: "Huertas Oriental", c: "Cajicá, Cundinamarca", k: "Amarilo" },
+    { n: "San Mateo", c: "Zipaquirá, Cundinamarca" }
 ];
 
 var CIUDADES = [
@@ -1684,11 +1722,12 @@ var CIUDADES = [
     "Mosquera, Cundinamarca", "Funza, Cundinamarca", "Cajicá, Cundinamarca",
     "Zipaquirá, Cundinamarca", "Medellín, Antioquia", "Cali, Valle del Cauca",
     "Barranquilla, Atlántico", "Cartagena, Bolívar", "Bucaramanga, Santander",
-    "Pereira, Risaralda", "Manizales, Caldas"
+    "Pereira, Risaralda", "Manizales, Caldas",
+    "Villavicencio, Meta", "Ibagué, Tolima", "Madrid, Cundinamarca", "Facatativá, Cundinamarca", "Cota, Cundinamarca", "Tenjo, Cundinamarca", "Sopó, Cundinamarca", "Tocancipá, Cundinamarca", "La Calera, Cundinamarca", "Nemocón, Cundinamarca"
 ];
 
 var CONSTRUCTORAS = [
-    "Amarilo", "Bolívar", "Marval", "Colpatria", "Prodesa", "Ospinas", "Cusezar", "Constructora Capital", "Arquitectura y Concreto", "AR Construcciones", "Akila", "Construcciones Planificadas", "Ingeurbe"
+    "Amarilo", "Bolívar", "Marval", "Colpatria", "Prodesa", "Ospinas", "Cusezar", "Constructora Capital", "Arquitectura y Concreto", "AR Construcciones", "Akila", "Construcciones Planificadas", "Ingeurbe", "Llano Hermoso", "Conconcreto"
 ];
 
 // ==========================================================================
@@ -2826,16 +2865,24 @@ function cartN() {
     return n;
 }
 
-// msg(): mensaje CORTO de WhatsApp para avisarte: nombre, celular, proyecto, constructora, ciudad y el código de la cotización.
-// El detalle completo (paquete, áreas, valores) se guarda en Google Sheets; búscalo con el código en la pestaña "Ficha".
+// msg(): mensaje de WhatsApp para avisarte (nombre, celular, proyecto, constructora, ciudad y referencia).
+// El detalle completo (paquete, áreas, valores) se guarda en Google Sheets; búscalo con la referencia en la pestaña "Ficha".
 function msg() {
-    return "Hola INNOVAPRO, quiero agendar mi videoconferencia." +
-        "\n\nNombre: " + D.nom +
-        "\nCelular: " + D.cel +
-        "\nProyecto: " + D.proy +
-        "\nConstructora: " + (D.con || "-") +
-        "\nCiudad: " + D.ciu +
-        "\n\nCódigo de mi cotización: " + LEAD_ID.toUpperCase();
+    // Si el texto está todo en MAYÚSCULAS lo pasa a "Tipo Título" (Cristian Rodriguez).
+    var tc = function (s) {
+        s = String(s || "").trim();
+        return (s === s.toUpperCase() && s !== s.toLowerCase()) ? s.toLowerCase().replace(/(^|[\s.\-])([a-záéíóúñ])/g, function (m, a, b) { return a + b.toUpperCase(); }) : s;
+    };
+    var c = String(D.cel || "").replace(/\D/g, ""), cel = c.length === 10 ? c.slice(0, 3) + " " + c.slice(3, 6) + " " + c.slice(6) : D.cel;
+    return "¡Hola, INNOVAPRO! 👋 Quiero agendar mi videoconferencia para avanzar con el diseño y la cotización de mi apartamento." +
+        "\n\n🏡 Información del proyecto" +
+        "\n👤 Nombre: " + tc(D.nom) +
+        "\n📱 Celular: " + cel +
+        "\n🏢 Conjunto / Proyecto: " + tc(D.proy) +
+        "\n🔨 Constructora: " + (tc(D.con) || "-") +
+        "\n📍 Ciudad: " + tc(D.ciu) +
+        "\n🔖 Referencia de cotización: " + LEAD_ID +
+        "\n\n¡Muchas gracias! Quedo atento para coordinar mi videoconferencia. 😊";
 }
 
 // msgFull(): texto COMPLETO (datos, paquete con valores y total). Es lo que se guarda en la columna "paquete" de Clientes.
@@ -3086,26 +3133,167 @@ toggles("ent", function (v) {
     ent = v;
 });
 
-// Llena las listas de autocompletar con los datos de la PARTE 1.
-$("dlp").innerHTML = PROYECTOS.map(function (p) {
-    var d = [p.k, p.c ? p.c.split(",")[0] : ""].filter(Boolean).join(" · ");
-    return '<option value="' + p.n + '"' + (d ? ' label="' + d + '"' : '') + '>';
-}).join("");
+// ==========================================================================
+// AUTOCOMPLETAR de proyecto, ciudad y constructora (lista propia: se ve igual en cualquier dispositivo)
+// - Parte de las listas de la PARTE 1 y suma las APROBADAS que haya en tu Google Sheets (pestañas Proyectos, Constructoras, Ciudades).
+// - Si el cliente escribe algo que no está, puede continuar sin problema: queda guardado como "Pendiente de revisión" para que lo apruebes.
+// ==========================================================================
+function acNorm(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+}
+// LISTAS: lo que se ofrece al escribir. proy = [{n, c, k}], con y ciu = [texto].
+var LISTAS = { proy: PROYECTOS.slice(), con: CONSTRUCTORAS.slice(), ciu: CIUDADES.slice() };
+// Suma elementos nuevos a una lista sin repetir (compara sin tildes ni mayúsculas).
+function acMerge(kind, items) {
+    var L = LISTAS[kind], seen = {};
+    L.forEach(function (x) { seen[acNorm(kind === "proy" ? x.n : x)] = 1; });
+    (items || []).forEach(function (x) {
+        var n = kind === "proy" ? x && x.n : x;
+        if (!n || seen[acNorm(n)])
+            return;
+        seen[acNorm(n)] = 1;
+        L.push(x);
+    });
+}
+// Respuesta del Google Sheets con las listas aprobadas (se pide con JSONP para que funcione desde cualquier sitio).
+window.__innoListas = function (d) {
+    try {
+        if (!d)
+            return;
+        acMerge("proy", d.proyectos);
+        acMerge("con", d.constructoras);
+        acMerge("ciu", d.ciudades);
+        localStorage.setItem("innoListas", JSON.stringify(d));
+    }
+    catch (e) { }
+};
+(function () {
+    try {
+        var c = JSON.parse(localStorage.getItem("innoListas") || "null");
+        if (c)
+            window.__innoListas(c);
+    }
+    catch (e) { }
+    if (!SHEETS_URL)
+        return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = SHEETS_URL + (SHEETS_URL.indexOf("?") > -1 ? "&" : "?") + "accion=listas&callback=__innoListas&t=" + Date.now();
+    s.onerror = function () { };
+    document.head.appendChild(s);
+})();
 
-opts("dlc", CIUDADES);
-
-opts("dlk", CONSTRUCTORAS);
+// acAttach(idCampo, tipo): convierte un campo de texto en un campo con desplegable propio.
+function acAttach(id, kind) {
+    var inp = $(id);
+    if (!inp || inp.getAttribute("data-ac"))
+        return;
+    inp.setAttribute("data-ac", "1");
+    inp.removeAttribute("list");
+    inp.setAttribute("autocomplete", "off");
+    inp.setAttribute("autocapitalize", "words");
+    var ul = document.createElement("ul"), hint = document.createElement("span"), sel = -1, items = [];
+    ul.className = "acl";
+    ul.setAttribute("role", "listbox");
+    ul.hidden = true;
+    hint.className = "achint";
+    hint.hidden = true;
+    inp.parentNode.appendChild(ul);
+    inp.parentNode.appendChild(hint);
+    var nm = function (x) { return kind === "proy" ? x.n : x; };
+    function existe(v) {
+        var n = acNorm(v);
+        return LISTAS[kind].some(function (x) { return acNorm(nm(x)) === n; });
+    }
+    function cerrar() { ul.hidden = true; sel = -1; }
+    function pintarHint() {
+        var v = inp.value.trim();
+        hint.hidden = !(v.length >= 3 && ul.hidden && !existe(v));
+        hint.textContent = "✚ Nuevo: lo agregaremos a nuestra lista. Puedes continuar con tu cotización.";
+    }
+    var mute = false;
+    function abrir() {
+        // Solo se abre cuando la persona está escribiendo en este campo (no cuando otro campo lo completa solo).
+        if (mute || document.activeElement !== inp)
+            return;
+        var q = acNorm(inp.value), L = LISTAS[kind], r = [];
+        if (q.length < 1) { cerrar(); pintarHint(); return; }
+        var ini = [], con = [];
+        L.forEach(function (x) {
+            var n = acNorm(nm(x));
+            if (n.indexOf(q) === 0) ini.push(x);
+            else if (n.indexOf(q) > 0) con.push(x);
+        });
+        r = ini.concat(con).slice(0, 8);
+        items = r.map(function (x) { return { v: nm(x), x: x }; });
+        var h = r.map(function (x, i) {
+            var sub = kind === "proy" ? [x.k, x.c ? x.c.split(",")[0] : ""].filter(Boolean).join(" · ") : "";
+            return '<li role="option" data-i="' + i + '">' + esc(nm(x)) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</li>';
+        }).join("");
+        if (!r.length && inp.value.trim().length >= 3 && !existe(inp.value))
+            h += '<li class="acn" role="option" data-i="-1">➕ Agregar «' + esc(inp.value.trim()) + '»<small>No está en la lista: puedes continuar igual</small></li>';
+        ul.innerHTML = h;
+        ul.hidden = !h;
+        sel = -1;
+        pintarHint();
+    }
+    function elegir(i) {
+        if (i < 0 || !items[i]) { cerrar(); pintarHint(); return; }
+        inp.value = items[i].v;
+        cerrar();
+        mute = true;
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+        inp.dispatchEvent(new Event("change", { bubbles: true }));
+        mute = false;
+        pintarHint();
+    }
+    inp.addEventListener("input", abrir);
+    inp.addEventListener("focus", abrir);
+    inp.addEventListener("blur", function () { setTimeout(function () { cerrar(); pintarHint(); }, 150); });
+    inp.addEventListener("keydown", function (e) {
+        var lis = ul.querySelectorAll("li");
+        if (ul.hidden || !lis.length)
+            return;
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + lis.length) % lis.length;
+            for (var k = 0; k < lis.length; k++) lis[k].classList.toggle("on", k === sel);
+            lis[sel].scrollIntoView({ block: "nearest" });
+        }
+        else if (e.key === "Enter" && sel > -1) {
+            e.preventDefault();
+            elegir(+lis[sel].getAttribute("data-i"));
+        }
+        else if (e.key === "Escape")
+            cerrar();
+    });
+    // pointerdown (no click): así se elige antes de que el campo pierda el foco, también en celulares
+    ul.addEventListener("pointerdown", function (e) {
+        var li = e.target.closest("li");
+        if (!li)
+            return;
+        e.preventDefault();
+        elegir(+li.getAttribute("data-i"));
+    });
+}
+acAttach("iproy", "proy");
+acAttach("iciu", "ciu");
+acAttach("icon", "con");
 
 // Si el nombre del proyecto coincide con uno de la lista que tiene ciudad (c) o constructora (k), los completa solos.
 $("iproy").addEventListener("input", function () {
-    var v = this.value.trim().toLowerCase(), p = PROYECTOS.filter(function (x) {
-        return x.n.toLowerCase() === v;
+    var v = acNorm(this.value), p = LISTAS.proy.filter(function (x) {
+        return acNorm(x.n) === v;
     })[0];
     if (p) {
-        if (p.c && !$("iciu").value)
+        if (p.c && !$("iciu").value) {
             $("iciu").value = p.c;
-        if (p.k && !$("icon").value)
+            $("iciu").dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        if (p.k && !$("icon").value) {
             $("icon").value = p.k;
+            $("icon").dispatchEvent(new Event("input", { bubbles: true }));
+        }
     }
 });
 
