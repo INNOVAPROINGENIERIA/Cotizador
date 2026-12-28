@@ -1095,6 +1095,63 @@ a.bb {
 .otro {
     margin-top: 10px;
 }
+#emerg {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 30, 24, .55);
+}
+#emerg .em {
+    max-width: 420px;
+    width: 100%;
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px 22px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
+}
+#emerg h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+#emerg p {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.45;
+}
+#emerg .emw, #emerg .emr, #emerg .emc {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+#emerg .emw {
+    background: #25d366;
+    color: #fff;
+    border: 0;
+}
+#emerg .emr {
+    background: #fff;
+    color: var(--g);
+    border: 1.5px solid var(--g);
+}
+#emerg .emc {
+    background: none;
+    border: 0;
+    font-size: 13px;
+    font-weight: 400;
+    opacity: .7;
+}
 .og.mini.todo1 {
     grid-template-columns: 1fr;
     margin-bottom: 8px;
@@ -2557,6 +2614,39 @@ function eff(i, j) {
 // PARTE 6 · NAVEGACIÓN Y VALIDACIÓN — Qué pasa cuando el cliente hace clic
 // ==========================================================================
 
+// PANTALLA DE EMERGENCIA: si ocurre un error inesperado en ESTA página, se muestra un aviso amable con un botón a tu WhatsApp
+// (el cliente no se queda con una pantalla congelada). Solo se muestra una vez; no reacciona a fotos que no cargan ni a errores de extensiones del navegador.
+var EMERG = false;
+function emergencia() {
+    if (EMERG)
+        return;
+    EMERG = true;
+    try {
+        var nom = (typeof D === "object" && D && D.nom) ? D.nom : "", cel = (typeof D === "object" && D && D.cel) ? D.cel : "";
+        var t = "¡Hola, INNOVAPRO! 👋 Tuve un inconveniente con el cotizador en línea y quiero continuar con mi cotización." +
+            (nom ? "\n\n👤 Nombre: " + nom : "") + (cel ? "\n📱 Celular: " + cel : "") + "\n🔖 Referencia: " + LEAD_ID;
+        var d = document.createElement("div");
+        d.id = "emerg";
+        d.setAttribute("role", "alertdialog");
+        d.setAttribute("aria-live", "assertive");
+        d.innerHTML = '<div class="em"><h2>Tuvimos un inconveniente 🙏</h2><p>No te preocupes, ¡te ayudamos! Escríbenos por WhatsApp y continuamos tu cotización contigo.</p>' +
+            '<a class="emw" href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a>' +
+            '<button type="button" class="emr" onclick="location.reload()">Recargar la página</button>' +
+            '<button type="button" class="emc" onclick="document.getElementById(\'emerg\').remove()">Cerrar</button></div>';
+        document.body.appendChild(d);
+    }
+    catch (e) { }
+}
+window.addEventListener("error", function (ev) {
+    try {
+        var f = String(ev.filename || "").split("#")[0].split("?")[0], aqui = String(location.href).split("#")[0].split("?")[0];
+        // Solo errores del código de esta página (no de extensiones, de otros sitios ni de fotos.js)
+        if (ev.error && (f === "" || f === aqui))
+            emergencia();
+    }
+    catch (e) { }
+});
+
 // Hace que un grupo de botones tipo Sí/No funcione como selector: al hacer clic, marca el botón y llama a set(texto).
 function toggles(id, set) {
     $(id).addEventListener("click", function (e) {
@@ -3190,6 +3280,33 @@ function saveParcial() {
     save("0. Contacto (aún no terminó el formulario)");
 }
 
+// REINTENTO DE GUARDADO: si el envío falla por la red (se cae la señal, el servidor no responde), se reintenta a los 4 s, 30 s y 2 min,
+// y apenas vuelve la conexión. Es seguro repetir: el Sheet identifica a cada cliente por su referencia y no duplica filas.
+// Solo se reintenta el envío MÁS RECIENTE (si ya salió uno nuevo, el viejo se descarta para no pisar datos más completos).
+var SEQ = 0, PEND = null;
+function enviarSave(body) {
+    intentarSave(body, ++SEQ, 0);
+}
+function intentarSave(body, seq, n) {
+    var falla = function () {
+        PEND = { body: body, seq: seq };
+        if (seq === SEQ && n < 3)
+            setTimeout(function () { if (seq === SEQ) intentarSave(body, seq, n + 1); }, [4000, 30000, 120000][n]);
+    };
+    try {
+        fetch(SHEETS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: body })
+            .then(function () { if (PEND && PEND.seq <= seq) PEND = null; }, falla);
+    }
+    catch (e) { falla(); }
+}
+window.addEventListener("online", function () {
+    if (PEND && PEND.seq === SEQ) {
+        var p = PEND;
+        PEND = null;
+        intentarSave(p.body, p.seq, 0);
+    }
+});
+
 // save(etapa): envía los datos del prospecto a Google Sheets (si SHEETS_URL tiene valor).
 // Se llama en 2 momentos: al terminar el formulario y al llegar al resumen. Evita enviar dos veces lo mismo.
 function save(etapa) {
@@ -3200,11 +3317,7 @@ function save(etapa) {
     if (!SHEETS_URL)
         return;
     try {
-        fetch(SHEETS_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain" },
-            body: JSON.stringify({
+        enviarSave(JSON.stringify({
                 id: LEAD_ID,
                 etapa: etapa,
                 pasoMaximo: NM[Math.max(MAXCUR, cur)],
@@ -3235,8 +3348,7 @@ function save(etapa) {
                 prueba: URLP.prueba === "1" ? "Sí" : "",
                 web: ($("web") || {}).value || "",
                 k: CLAVE_APP
-            })
-        });
+            }));
     }
     catch (e) { }
 }
