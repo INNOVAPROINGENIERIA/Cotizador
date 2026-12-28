@@ -2932,14 +2932,14 @@ function msg() {
     };
     var c = String(D.cel || "").replace(/\D/g, ""), cel = c.length === 10 ? c.slice(0, 3) + " " + c.slice(3, 6) + " " + c.slice(6) : D.cel;
     return "¡Hola, INNOVAPRO! 👋 Quiero agendar mi videoconferencia para avanzar con el diseño y la cotización de mi apartamento." +
-        "\n\n🏡 Información del proyecto" +
+        "\n\n📋 Información del proyecto" +
         "\n👤 Nombre: " + tc(D.nom) +
         "\n📱 Celular: " + cel +
         "\n🏢 Conjunto / Proyecto: " + tc(D.proy) +
-        "\n🔨 Constructora: " + (tc(D.con) || "-") +
+        "\n🏗️ Constructora: " + (tc(D.con) || "-") +
         "\n📍 Ciudad: " + tc(D.ciu) +
         "\n🔖 Referencia de cotización: " + LEAD_ID +
-        "\n\n¡Muchas gracias! Quedo atento para coordinar mi videoconferencia. 😊";
+        "\n\n¡Muchas gracias! Quedo atento para coordinar la fecha y hora de mi videoconferencia. 😊";
 }
 
 // msgFull(): texto COMPLETO (datos, paquete con valores y total). Es lo que se guarda en la columna "paquete" de Clientes.
