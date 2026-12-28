@@ -585,6 +585,37 @@ input,select {
     width:auto;
 }
 
+
+.chk span { flex:1; }
+.chk a { color:var(--g); font-weight:600; text-decoration:underline; }
+#leg { position:fixed; inset:0; z-index:9000; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(20,30,24,.55); }
+#leg .lg { width:100%; max-width:720px; max-height:92vh; display:flex; flex-direction:column; background:var(--card); color:var(--ink); border-radius:18px; box-shadow:0 12px 40px rgba(0,0,0,.3); overflow:hidden; }
+#leg .lgh { display:flex; align-items:flex-start; gap:10px; padding:16px 18px 6px; }
+#leg .lgt { flex:1; font-size:18px; font-weight:700; line-height:1.25; }
+#leg .lgx { flex:none; width:40px; height:40px; border:0; border-radius:50%; background:transparent; color:var(--ink); font-size:18px; cursor:pointer; }
+#leg .lgtabs { display:flex; gap:8px; padding:6px 18px 10px; flex-wrap:wrap; }
+#leg .lgtabs button { padding:8px 14px; border-radius:999px; border:1.5px solid var(--g); background:transparent; color:var(--g); font-size:13px; font-weight:600; cursor:pointer; }
+#leg .lgtabs button.on { background:var(--g); color:var(--on); }
+#leg .lgb { flex:1; overflow-y:auto; padding:6px 18px 14px; font-size:14px; line-height:1.5; border-top:1px solid var(--ln); -webkit-overflow-scrolling:touch; }
+#leg .lgb h4 { margin:16px 0 4px; font-size:14.5px; color:var(--g); }
+#leg .lgb p { margin:6px 0; }
+#leg .lgb ul, #leg .lgb ol { margin:6px 0; padding-left:20px; }
+#leg .lgb li { margin:3px 0; }
+#leg .lgb .lv { color:var(--mut); font-size:12.5px; }
+#leg .lgf { padding:10px 18px 14px; border-top:1px solid var(--ln); }
+#leg .lgok { width:100%; padding:13px; border:0; border-radius:12px; background:var(--g); color:var(--on); font-size:15px; font-weight:700; cursor:pointer; }
+@media (max-height:520px) {
+  #leg { padding:6px; }
+  #leg .lg { max-height:98vh; }
+  #leg .lgh { padding:8px 12px 0; }
+  #leg .lgt { font-size:15px; }
+  #leg .lgx { width:34px; height:34px; }
+  #leg .lgtabs { padding:4px 12px 6px; }
+  #leg .lgtabs button { padding:5px 12px; }
+  #leg .lgb { padding:4px 12px 8px; font-size:13.5px; }
+  #leg .lgf { padding:6px 12px 8px; }
+  #leg .lgok { padding:9px; font-size:14px; }
+}
 #err {
     color:#b3261e;
     font-size:13px;
@@ -1634,7 +1665,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
                         <option>Otro</option></select>
                 </div>
                 <!-- Casilla de privacidad: sin marcarla no se puede continuar -->
-                <label class="chk"><input type="checkbox" id="chk"> Acepto la política de privacidad y el tratamiento de mis datos.</label>
+                <label class="chk"><input type="checkbox" id="chk"> <span>Autorizo el tratamiento de mis datos y acepto la <a href="#" data-leg="pol">Política de datos</a> y los <a href="#" data-leg="ter">Términos de uso</a>.</span></label>
+                <label class="chk"><input type="checkbox" id="chkn"> <span>Quiero recibir novedades y ofertas de INNOVAPRO (opcional).</span></label>
                 <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>No llenar este campo <input type="text" id="web" name="web" tabindex="-1" autocomplete="off"></label></div>
                 <p id="err"></p>
             </div>
@@ -1704,7 +1736,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
             </section>
             <!-- Resumen vivo: se llena con lo que el cliente va escribiendo -->
             <div class="i2sum" aria-live="polite"><b>Tu apartamento</b><div class="i2chips" id="i2chips"></div></div>
-            <label class="chk"><input type="checkbox" id="chk"> Acepto la política de privacidad y el tratamiento de mis datos.</label>
+            <label class="chk"><input type="checkbox" id="chk"> <span>Autorizo el tratamiento de mis datos y acepto la <a href="#" data-leg="pol">Política de datos</a> y los <a href="#" data-leg="ter">Términos de uso</a>.</span></label>
+                <label class="chk"><input type="checkbox" id="chkn"> <span>Quiero recibir novedades y ofertas de INNOVAPRO (opcional).</span></label>
                 <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>No llenar este campo <input type="text" id="web" name="web" tabindex="-1" autocomplete="off"></label></div>
             <p id="err"></p>
         </div>
@@ -2760,7 +2793,7 @@ function next() {
         }
         D.cel = dg;
         if (!$("chk").checked) {
-            $("err").textContent = "Debes aceptar la política de privacidad.";
+            $("err").textContent = "Para continuar, marca la casilla de autorización de datos y términos.";
             return;
         }
         $("err").textContent = "";
@@ -3310,7 +3343,7 @@ window.addEventListener("online", function () {
 // save(etapa): envía los datos del prospecto a Google Sheets (si SHEETS_URL tiene valor).
 // Se llama en 2 momentos: al terminar el formulario y al llegar al resumen. Evita enviar dos veces lo mismo.
 function save(etapa) {
-    var key = etapa + JSON.stringify([D, q(), sel, ent, vis, INFO, OTX, QTY, SKIP, Math.max(MAXCUR, cur)]);
+    var key = etapa + JSON.stringify([D, q(), sel, ent, vis, INFO, OTX, QTY, SKIP, Math.max(MAXCUR, cur), !!($("chkn") || {}).checked]);
     if (SAVED[key])
         return;
     SAVED[key] = 1;
@@ -3347,6 +3380,10 @@ function save(etapa) {
                 utmCampaign: URLP.utm_campaign || "",
                 prueba: URLP.prueba === "1" ? "Sí" : "",
                 web: ($("web") || {}).value || "",
+                acepto: ($("chk") || {}).checked ? "Sí" : "",
+                novedades: ($("chkn") || {}).checked ? "Sí" : "No",
+                vPolitica: V_POLITICA,
+                vTerminos: V_TERMINOS,
                 k: CLAVE_APP
             }));
     }
@@ -3693,8 +3730,126 @@ $("iproy").addEventListener("input", function () {
     }
 });
 
+// ==========================================================================
+// TEXTOS LEGALES (Política de tratamiento de datos y Términos de uso)
+// Para cambiar un texto: edita aquí y sube el número de versión (V_POLITICA / V_TERMINOS). Cada cliente queda registrado con la versión que aceptó.
+// ==========================================================================
+var V_POLITICA = "v1.0", V_TERMINOS = "v1.0", FECHA_LEGAL = "28 de diciembre de 2026";
+var LEG = {
+  pol: { t: "Política de tratamiento de datos personales", h: `
+<p class="lv">Versión 1.0 · vigente desde 28 de diciembre de 2026</p>
+<p>Esta política explica cómo INVESTJCAL SAS, que opera con el nombre comercial INNOVAPRO, recolecta, usa, guarda y protege los datos personales de quienes usan su cotizador en línea y se comunican con la empresa.</p>
+<h4>1. Responsable del tratamiento</h4>
+<ul><li><b>Razón social:</b> INVESTJCAL SAS (INNOVAPRO Ingeniería y Arquitectura)</li><li><b>NIT:</b> 901.723.011-2</li><li><b>Domicilio:</b> Calle 14 # 3-42, Centro, La Dorada, Caldas, Colombia</li><li><b>Correo para datos personales:</b> investjcalsas@gmail.com</li><li><b>Teléfono y WhatsApp:</b> +57 305 922 8878</li><li><b>Sitio web:</b> innovaproremodelaciones.com</li><li><b>Área que atiende las solicitudes:</b> Gerencia</li></ul>
+<h4>2. Marco legal</h4>
+<p>Artículo 15 de la Constitución Política, Ley Estatutaria 1581 de 2012, Decreto 1074 de 2015 (que compila el Decreto 1377 de 2013) y las normas que los modifiquen.</p>
+<h4>3. Qué datos recolectamos</h4>
+<ul><li><b>Identificación y contacto:</b> nombre, número de celular y correo electrónico.</li><li><b>Información de su proyecto:</b> el proyecto o conjunto, el tipo de inmueble, los espacios y las opciones de remodelación que usted elige, el valor estimado y la fecha y hora de videoconferencia que solicita.</li><li><b>Datos técnicos y de origen:</b> fecha y hora de uso, tipo de dispositivo y el enlace o campaña por el que llegó al cotizador.</li><li><b>Registro de su autorización:</b> fecha, hora y versión de los textos que aceptó.</li></ul>
+<h4>4. Para qué usamos sus datos</h4>
+<ol><li>Generar la estimación de su remodelación y enviarla a su correo.</li><li>Contactarlo por WhatsApp, llamada o correo para agendar y realizar la videoconferencia con nuestro especialista y atender su solicitud.</li><li>Preparar la visita técnica, la propuesta de diseño, la cotización formal y el contrato de su proyecto, y hacer seguimiento a esa relación comercial.</li><li>Elaborar estadísticas internas y mejorar el cotizador, los precios y los servicios, con información agregada.</li><li>Cumplir obligaciones legales, contables y tributarias, y atender requerimientos de las autoridades.</li><li>Solo si usted marca la casilla opcional: enviarle novedades, proyectos y ofertas.</li></ol>
+<p>Los contactos comerciales se hacen de lunes a viernes de 7:00 a 19:00 y sábados de 8:00 a 15:00, nunca domingos ni festivos, salvo que usted nos pida expresamente otro horario.</p>
+<h4>5. Datos sensibles y menores de edad</h4>
+<p>No pedimos datos sensibles, como los de salud, origen étnico, orientación política o religiosa, ni datos biométricos. Si por error recibimos alguno, lo eliminaremos. El cotizador está dirigido a mayores de edad y no recolectamos de forma intencional datos de niños, niñas o adolescentes.</p>
+<h4>6. Autorización</h4>
+<p>Usted nos autoriza de forma previa, expresa e informada al marcar la casilla de aceptación antes de enviar sus datos de contacto. Sin esa autorización no guardamos sus datos. Conservamos la fecha, la hora y la versión de los textos que aceptó como prueba. Usted puede revocar la autorización en cualquier momento, salvo cuando exista un deber legal o contractual de conservar los datos.</p>
+<h4>7. Sus derechos como titular</h4>
+<ul><li>Conocer, actualizar y rectificar sus datos.</li><li>Solicitar prueba de la autorización que nos dio.</li><li>Ser informado sobre el uso que le hemos dado a sus datos.</li><li>Presentar quejas ante la Superintendencia de Industria y Comercio (SIC) por infracciones a la ley.</li><li>Revocar la autorización y pedir la supresión de sus datos cuando no se respeten los principios y garantías legales.</li><li>Acceder de forma gratuita a sus datos personales.</li></ul>
+<h4>8. Cómo ejercer sus derechos</h4>
+<p>Escriba a investjcalsas@gmail.com o por WhatsApp al +57 305 922 8878, indicando su nombre, número de identificación, qué solicita y dónde quiere recibir la respuesta.</p>
+<ul><li><b>Consultas:</b> las respondemos en máximo 10 días hábiles. Si necesitamos más tiempo, le avisamos el motivo y respondemos en máximo 5 días hábiles adicionales.</li><li><b>Reclamos</b> (corregir, suprimir o revocar): los respondemos en máximo 15 días hábiles. Si necesitamos más tiempo, le avisamos el motivo y respondemos en máximo 8 días hábiles adicionales.</li><li>Si el reclamo está incompleto, le pediremos dentro de los 5 días siguientes que lo complete. Si pasan 2 meses sin que lo haga, entendemos que desiste.</li><li>Antes de acudir a la SIC, debe haber presentado su consulta o reclamo ante nosotros.</li></ul>
+<h4>9. Con quién compartimos sus datos y dónde se guardan</h4>
+<p>No vendemos sus datos. Solo los conoce el equipo de INNOVAPRO que atiende su proyecto y los proveedores tecnológicos que usamos para operar el cotizador:</p>
+<ul><li><b>Google</b> (Hojas de cálculo, Apps Script, Gmail y Drive): almacena los datos y envía los correos.</li><li><b>GitHub Pages:</b> aloja la página del cotizador.</li><li><b>WhatsApp:</b> cuando usted nos escribe, también aplican las condiciones de esa plataforma.</li></ul>
+<p>También podemos entregar datos a autoridades que los requieran por ley. Estos proveedores pueden tener servidores fuera de Colombia, incluido Estados Unidos. Al aceptar esta política, usted autoriza de forma expresa la transmisión y transferencia internacional de sus datos para esos fines.</p>
+<h4>10. Cuánto tiempo guardamos sus datos</h4>
+<p>Guardamos sus datos mientras dure la relación con usted y 2 años después de su último contacto. Si firma un contrato con nosotros, los conservamos durante el tiempo que exija la ley para los documentos comerciales y contables (10 años). Después los eliminamos o los dejamos sin posibilidad de identificarlo.</p>
+<h4>11. Seguridad</h4>
+<p>Protegemos los datos con acceso restringido a personas autorizadas, validación de la información que recibe el cotizador, copias de seguridad periódicas y alertas ante fallas. Ningún sistema es infalible. Si ocurre un incidente que afecte sus datos, se lo informaremos y lo reportaremos a la SIC cuando corresponda.</p>
+<h4>12. Información guardada en su dispositivo</h4>
+<p>Para funcionar, el cotizador puede guardar información mínima en su navegador, por ejemplo para no perder su avance. No usamos cookies publicitarias de terceros. Si en el futuro agregamos herramientas de analítica, actualizaremos esta política.</p>
+<h4>13. Vigencia y cambios</h4>
+<p>Esta política rige desde el 28 de diciembre de 2026 y se aplica mientras tratemos datos personales. Si cambiamos las finalidades o la identificación del responsable, se lo informaremos antes de aplicar el cambio. Siempre publicaremos la versión vigente en el cotizador.</p>` },
+  ter: { t: "Términos y condiciones de uso", h: `
+<p class="lv">Versión 1.0 · vigente desde 28 de diciembre de 2026</p>
+<p>Estos términos regulan el uso del cotizador en línea de INVESTJCAL SAS, que opera con el nombre comercial INNOVAPRO. Al marcar la casilla de aceptación y enviar sus datos, usted declara que los leyó y los acepta.</p>
+<h4>1. Qué es el cotizador</h4>
+<p>Es una herramienta gratuita que le entrega una estimación del costo de remodelar su inmueble a partir de las opciones que usted elige. Sirve para orientar su decisión y preparar la videoconferencia con nuestro especialista.</p>
+<h4>2. La estimación no es una oferta ni un contrato</h4>
+<p>El valor que muestra el cotizador y el PDF es un cálculo preliminar. No obliga a INNOVAPRO ni a usted a contratar. El valor definitivo se fija después de la videoconferencia y la visita técnica, y se formaliza en una cotización y un contrato escritos, firmados por ambas partes. El valor final puede variar por:</p>
+<ul><li>Las medidas reales y el estado del inmueble (humedad, instalaciones, estructura).</li><li>Cambios que usted pida en materiales, marcas, diseños o alcance.</li><li>Trabajos adicionales que la visita técnica muestre necesarios.</li><li>Variaciones en el precio de los materiales.</li></ul>
+<h4>3. Vigencia y valores</h4>
+<p>La estimación es válida por 8 días desde la fecha en que se genera. Los valores están en pesos colombianos e incluyen IVA. Las opciones marcadas como referencia u otras tienen un valor que se confirma en la videoconferencia.</p>
+<h4>4. Qué incluye y qué no</h4>
+<p>Cada opción explica qué trabajo cubre. Lo que no se menciona como incluido, o aparece en "Qué no incluye" del PDF, no hace parte de la estimación. Los imprevistos y trabajos adicionales se acuerdan por escrito antes de ejecutarse.</p>
+<h4>5. Condiciones comerciales de la obra</h4>
+<ul><li><b>Plazo de ejecución:</b> de 6 a 8 semanas, que se confirma en el contrato según el alcance de su proyecto.</li><li><b>Imágenes:</b> todas son de referencia.</li><li><b>Colores y materiales:</b> los colores de los enchapes y de la carpintería dependen de la disponibilidad del proveedor. Los enchapes cotizados son de los proveedores Alfa, Corona o similares. Solicite su cita para escoger la gama de colores que prefiera.</li><li><b>Plan de pagos:</b> se ajusta y se acuerda por escrito al momento de firmar el contrato. Si aún no ha recibido su apartamento y desea hacer abonos parciales, infórmenos y acordaremos un plan de pagos.</li><li><b>Pólizas:</b> si se requiere expedir pólizas por cualquier concepto, las asume el contratante.</li><li><b>Qué contempla la propuesta:</b> la supervisión, el aseo, los transportes y la seguridad, a cargo de un ingeniero o arquitecto especialista.</li><li><b>Descuentos:</b> no son acumulables.</li></ul>
+<h4>6. Del cotizador a la obra</h4>
+<ol><li>Usted recibe la estimación y agenda una videoconferencia.</li><li>Hacemos una visita técnica y tomamos medidas; la visita técnica no tiene costo.</li><li>Le presentamos la propuesta de diseño y una cotización detallada por actividades.</li><li>Si está de acuerdo, firmamos un contrato con alcance, precio, forma de pago, plazos y garantías.</li><li>Ejecutamos la obra y entregamos los espacios.</li></ol>
+<p>La videoconferencia, la visita técnica y la cotización detallada no tienen costo. Solo el contrato firmado crea obligaciones de obra y de pago.</p>
+<h4>7. Sus responsabilidades</h4>
+<ul><li>Dar datos veraces y completos, y ser mayor de edad.</li><li>Ser propietario del inmueble o tener autorización del propietario para remodelarlo.</li><li>Si vive en propiedad horizontal, revisar el reglamento y los permisos de la administración para realizar obras, incluidos horarios y requisitos de ingreso.</li></ul>
+<h4>8. Imágenes y descripciones</h4>
+<p>Las fotos y dibujos del cotizador son referenciales. Los colores, texturas, vetas y tonos de los materiales pueden variar frente a lo que usted ve en pantalla o en el PDF, y entre lotes de producción. Confirmaremos las muestras antes de ejecutar la obra.</p>
+<h4>9. Propiedad intelectual</h4>
+<p>La marca, el logo, los textos, las fotos, los diseños y el código del cotizador son de INNOVAPRO o están licenciados a su favor. Usted puede usar su PDF para decidir sobre su proyecto, pero no puede copiar, modificar ni distribuir el cotizador ni sus contenidos con fines comerciales.</p>
+<h4>10. Uso adecuado</h4>
+<p>No está permitido ingresar datos falsos o de terceros sin su permiso, usar programas automáticos, intentar acceder a información que no le corresponde ni alterar el funcionamiento del cotizador. INNOVAPRO puede bloquear envíos que parezcan abusivos.</p>
+<h4>11. Disponibilidad</h4>
+<p>Trabajamos para que el cotizador esté siempre disponible, pero puede haber interrupciones por mantenimiento, fallas de internet o de nuestros proveedores tecnológicos. Si algo no se guarda o no le llega el correo, escríbanos por WhatsApp al +57 305 922 8878 y lo atendemos.</p>
+<h4>12. Responsabilidad</h4>
+<p>INNOVAPRO no responde por decisiones tomadas únicamente con base en la estimación, ni por la indisponibilidad temporal del cotizador. Esto no limita los derechos que la ley le reconoce como consumidor, como la garantía legal y la protección contra información engañosa, que seguirán vigentes.</p>
+<h4>13. Comunicaciones</h4>
+<p>Lo contactaremos por WhatsApp, llamada o correo sobre su solicitud, en los horarios que permite la ley (lunes a viernes de 7:00 a 19:00 y sábados de 8:00 a 15:00, nunca domingos ni festivos), salvo que usted pida otro horario. Las ofertas y novedades solo las enviamos si marcó la casilla opcional.</p>
+<h4>14. Datos personales</h4>
+<p>Tratamos sus datos como indica nuestra Política de tratamiento de datos personales, que forma parte de estos términos.</p>
+<h4>15. Peticiones, quejas y reclamos</h4>
+<p>Puede presentarlos por WhatsApp al +57 305 922 8878 o al correo investjcalsas@gmail.com. Los atendemos dentro de los plazos de la ley. También puede acudir a la Superintendencia de Industria y Comercio.</p>
+<h4>16. Cambios en los términos</h4>
+<p>Podemos actualizar estos términos. Publicaremos la versión vigente con su número y fecha, y guardaremos la versión que usted aceptó. Los cambios no afectan estimaciones ya generadas ni contratos firmados.</p>
+<h4>17. Ley aplicable</h4>
+<p>Estos términos se rigen por las leyes de Colombia. Cualquier controversia se resolverá ante las autoridades colombianas competentes, sin perjuicio del derecho del consumidor de acudir a la SIC.</p>` }
+};
+
+// Ventana con los textos legales: se abre desde los enlaces de la casilla (cualquier <a data-leg="pol|ter">).
+var LEGPREV = null;
+function legAbrir(k) {
+  var v = document.getElementById("leg");
+  if (!v) {
+    LEGPREV = document.activeElement;
+    v = document.createElement("div");
+    v.id = "leg"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-labelledby", "legt");
+    v.innerHTML = '<div class="lg"><div class="lgh"><div class="lgt" id="legt"></div><button type="button" class="lgx" aria-label="Cerrar">✕</button></div>' +
+      '<div class="lgtabs"><button type="button" data-k="pol">Política de datos</button><button type="button" data-k="ter">Términos de uso</button></div>' +
+      '<div class="lgb" id="legb" tabindex="0"></div><div class="lgf"><button type="button" class="lgok">Cerrar</button></div></div>';
+    document.body.appendChild(v);
+    document.documentElement.style.overflow = "hidden";
+    v.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t === v || t.classList.contains("lgx") || t.classList.contains("lgok")) legCerrar();
+      else if (t.getAttribute && t.getAttribute("data-k")) legAbrir(t.getAttribute("data-k"));
+    });
+  }
+  var x = LEG[k] || LEG.pol;
+  document.getElementById("legt").textContent = x.t;
+  document.getElementById("legb").innerHTML = x.h;
+  document.getElementById("legb").scrollTop = 0;
+  [].forEach.call(v.querySelectorAll(".lgtabs button"), function (b) { b.classList.toggle("on", b.getAttribute("data-k") === k); });
+  v.querySelector(".lgx").focus();
+}
+function legCerrar() {
+  var v = document.getElementById("leg");
+  if (v) v.remove();
+  document.documentElement.style.overflow = "";
+  if (LEGPREV && LEGPREV.focus) { try { LEGPREV.focus(); } catch (e) { } }
+}
+document.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest("a[data-leg]") : null;
+  if (a) { e.preventDefault(); legAbrir(a.getAttribute("data-leg")); }
+});
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.getElementById("leg")) legCerrar(); });
+
 // Guarda el contacto apenas esté completo y aceptada la política (ver saveParcial).
-["inom", "icel", "imail", "chk", "iproy", "iciu", "priv", "hab", "ban", "iest", "como"].forEach(function (id) {
+["inom", "icel", "imail", "chk", "chkn", "iproy", "iciu", "priv", "hab", "ban", "iest", "como"].forEach(function (id) {
     var e = $(id);
     if (e)
         e.addEventListener("change", saveParcial);
