@@ -2064,16 +2064,17 @@ var S = [
                 s: "Elige el acabado ideal para tus paredes.",
                 i: "🎨",
                 o: [
+                    // PRECIO: 65.750 por m² de MURO. Se calcula como área privada × altura (2,40 m) × 65.750 (ver MUROS y line); el valor real viene del Sheet (Parámetros).
                     ["Muros Lisos – Estuco y Pintura","Deja las paredes suaves, parejas y pintadas en tonos modernos, listas para combinar con cualquier decoración.",
-                        38000, "m2", "Premium", "e9dcc3|cdb48f|sofa,plant",
+                        65750, "m2", "Premium", "e9dcc3|cdb48f|sofa,plant",
                         // FOTO incrustada en el archivo (funciona aunque se abra solo el HTML, sin la carpeta "fotos")
                         "f1"],
                     ["Acabado Industrial – Muros Mixtos", "Combina muros lisos en estuco y pintura con ladrillo a la vista, conservando este último únicamente donde la constructora lo entrega originalmente.",
-                        12000, "m2", "Estilo industrial", "d8d3c8|c2b9a6|plant",
+                        65750, "m2", "Estilo industrial", "d8d3c8|c2b9a6|plant",
                         // FOTO incrustada en el archivo
                         "f2"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Muros con Acabados Especiales", "Un muro central en microcemento, con acabado continuo que resalta el espacio, acompañado de paredes lisas y pintadas en el resto. Durante la videoconferencia puedes cambiarlo por papel de colgadura u otro material, y el especialista ajustará el valor.", 18000, "m2", "Microcemento", "cfc7ba|c2b9a6|beam,plant", "f3", "", "REF"]
+                    ["Muros con Acabados Especiales", "Un muro central en microcemento, con acabado continuo que resalta el espacio, acompañado de paredes lisas y pintadas en el resto. Durante la videoconferencia puedes cambiarlo por papel de colgadura u otro material, y el especialista ajustará el valor.", 65750, "m2", "Microcemento", "cfc7ba|c2b9a6|beam,plant", "f3", "", "REF"]
                 ]
             },
             {
@@ -2083,17 +2084,15 @@ var S = [
                 i: "💡",
                 o: [
                     ["Cielo Raso Plano en Drywall", "Cielo raso liso con acabado en pintura blanca. Permite ocultar instalaciones y lograr ambientes más limpios.",
-                        45000, "m2", "Limpio y moderno", "f1e8d6|cdb48f|led,sofa",
+                        125000, "priv", "Limpio y moderno", "f1e8d6|cdb48f|led,sofa",
                         // FOTO incrustada (la posición 10 = encuadre de la foto dentro de la tarjeta)
                         "f4", "", "", "", "center 12%"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Cielo Raso Decorativo en Drywall", "Techo falso con relieves y bordes ocultos para integrar luces indirectas y darle un diseño moderno al espacio.", 85000, "m2", "Con personalidad", "efe3cf|cdb48f|led,sofa", "f5", "", "REF", "", "center 6%"],
+                    ["Cielo Raso Decorativo en Drywall", "Techo falso con relieves y bordes ocultos para integrar luces indirectas y darle un diseño moderno al espacio.", 150000, "priv", "Con personalidad", "efe3cf|cdb48f|led,sofa", "f5", "", "REF", "", "center 6%"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
                     ["Techo liso y pintado (estucado)", "Alisa el techo que entrega la constructora para dejarlo parejo y listo para pintar, conservando las luminarias originales sin modificarlas.", 32000, "m2", "Liso y uniforme", "e9e2d3|cdb48f|sofa", "f6", "", "REF", "", "center 30%"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO): el precio 0 es un marcador; falta la tarifa real por m² de INNOVAPRO.
-                    ["Techo en Graniplast", "Aplica un recubrimiento con relieve fino y resistente que disimula imperfecciones y aporta textura al techo.", 30000, "m2", "Texturizado", "e4dccd|cdb48f|beam,sofa", "f7", "", "REF", "", "center 30%"],
-                    ["Techo en concreto a la vista (estructura original)", "Se conserva la placa de concreto expuesta. Ideal para espacios de estilo moderno e industrial.",
-                        0, "f", "Moderno e industrial", "b9b6ae|a89f8e|beam", "f8", "", "", "", "center 25%"]
+                    ["Techo en Carraplast", "Aplica un recubrimiento con relieve fino y resistente que disimula imperfecciones y aporta textura al techo.", 50000, "priv", "Texturizado", "e4dccd|cdb48f|beam,sofa", "f7", "", "REF", "", "center 30%"]
                 ]
             }
         ]
@@ -2116,11 +2115,11 @@ var S = [
                     ["Mantener Piso Existente", "Conserva el piso actual del apartamento si está en buen estado y no requiere cambio; no aplica si el espacio no viene con piso.",
                         0, "f", "Económica", "e4dccb|cdb48f|plank", "", "", "", "", "full"],
                     ["Cerámica Estándar", "Opción funcional, resistente y fácil de limpiar para el uso diario, con su remate inferior (guardaescobas) incluido.",
-                        75000, "m2", "Económica y funcional", "e8e2d6|d9d0bd|tile", "f9", 4500, "", "", "full"],
+                        145000, "piso", "Económica y funcional", "e8e2d6|d9d0bd|tile", "f9", 4500, "", "", "full"],
                     ["Piso SPC Premium", "Apariencia de madera cálida, resistente al agua y al ruido de pasos, ideal para mayor comodidad; incluye su remate inferior.",
-                        98000, "m2", "Confort y durabilidad", "ece2d0|d2b283|plank,sofa", "f10", 4500, "", "", "full"],
+                        135000, "piso", "Confort y durabilidad", "ece2d0|d2b283|plank,sofa", "f10", 4500, "", "", "full"],
                     ["Porcelanato Gran Formato", "Elegante, brillante y con juntas mínimas o invisibles. Incluye su respectivo guardaescobas.",
-                        135000, "m2", "Máximo nivel de acabado", "efe9de|e6dfd0|tile,sofa", "f11", 4500, "", "", "full"]
+                        180000, "piso", "Máximo nivel de acabado", "efe9de|e6dfd0|tile,sofa", "f11", 4500, "", "", "full"]
                 ]
             },
             {
@@ -2132,7 +2131,7 @@ var S = [
                 hid: 1,
                 o: [
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO): falta la tarifa real por m² del alisado y nivelación.
-                    ["Alisado y Nivelación de Superficie", "Se requiere cuando el piso del apartamento está por debajo del nivel del pasillo de la torre o presenta desniveles que deben corregirse antes de instalar el nuevo acabado.", 38000, "m2", "Corrige desniveles", "e9dfcc|cdb48f|plank", "f12", "", "REF"],
+                    ["Alisado y Nivelación de Superficie", "Se requiere cuando el piso del apartamento está por debajo del nivel del pasillo de la torre o presenta desniveles que deben corregirse antes de instalar el nuevo acabado.", 80000, "priv", "Corrige desniveles", "e9dfcc|cdb48f|plank", "f12", "", "REF"],
                     ["Instalación sobre Piso Existente", "Permite instalar el nuevo acabado sobre el piso actual, siempre que se encuentre firme, nivelado y en condiciones técnicas adecuadas.",
                         0, "f", "Sin obra adicional", "e4dccb|cdb48f|tile", "f13", "", "", "", "center 12%"]
                 ]
@@ -2148,9 +2147,11 @@ var S = [
         a: "e8dfcf|d8cdb8|vanity,mirror,plant",
         secs: [
             {
+                // alc: sección sin precio propio; el precio se muestra y se cobra al escoger el material (sección "Tipo de superficie", suma:1).
                 n: "Alcance del enchape",
-                s: "¿Hasta dónde llega el revestimiento?",
+                s: "Primero elige dónde va el enchape. El precio lo verás al escoger el material.",
                 i: "🚿",
+                alc: 1,
                 o: [
                     ["Solo en la cabina", "Enchape en la zona de ducha y pintura antihumedad en el resto.",
                         2400000, "ban", "Práctica y económica", "e4ddd0|d8cdb8|shower", "f14", "", "", "", "full"],
@@ -2162,6 +2163,22 @@ var S = [
                 ]
             },
             {
+                // suma:1 = el precio de cada material incluye el del alcance elegido antes (cabina o completo). hid:1 = solo aparece si ya eligió un alcance con enchape.
+                n: "Tipo de superficie",
+                s: "Material para pisos y paredes.",
+                i: "◻️",
+                suma: 1,
+                hid: 1,
+                o: [
+                    ["Cerámica", "Línea Esencial: resistente, fácil de limpiar y de excelente costo-beneficio.",
+                        600000, "ban", "Práctica y funcional", "e6e0d3|d9d0bd|tile,plant", "f18", "", "", "", "full"],
+                    ["Porcelanato", "Línea Platinum: alta definición, mayor dureza, acabado superior.",
+                        1100000, "ban", "Elegancia y sofisticación", "ece4d6|e3d8c4|tile", "f19", "", "", "", "full"],
+                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
+                    ["Microcemento", "Acabado continuo sin juntas, de aspecto moderno y fácil limpieza.", 2900000, "ban", "Continuo y moderno", "d6d1c8|c9c2b4|plant", "f20", "", "REF", "", "full"]
+                ]
+            },
+            {
                 n: "Tipo de cabina",
                 s: "Selecciona cómo deseas la cabina de tu baño.",
                 i: "🚪",
@@ -2170,19 +2187,6 @@ var S = [
                     ["Cabina con nicho", "Cabina de baño con nicho integrado en la zona de ducha para organizar productos de aseo.", 1750000, "ban", "Orden y practicidad", "e4ddd0|d8cdb8|shower,led", "f16", "", "REF", "", "wide"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
                     ["Cabina sin nicho", "Cabina de baño con diseño convencional, sin nicho integrado.", 1350000, "ban", "Diseño convencional", "e4ddd0|d8cdb8|shower", "f17", "", "REF", "", "wide"]
-                ]
-            },
-            {
-                n: "Tipo de superficie",
-                s: "Material para pisos y paredes.",
-                i: "◻️",
-                o: [
-                    ["Cerámica", "Línea Esencial: resistente, fácil de limpiar y de excelente costo-beneficio.",
-                        600000, "ban", "Práctica y funcional", "e6e0d3|d9d0bd|tile,plant", "f18", "", "", "", "full"],
-                    ["Porcelanato", "Línea Platinum: alta definición, mayor dureza, acabado superior.",
-                        1100000, "ban", "Elegancia y sofisticación", "ece4d6|e3d8c4|tile", "f19", "", "", "", "full"],
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Microcemento", "Acabado continuo sin juntas, de aspecto moderno y fácil limpieza.", 2900000, "ban", "Continuo y moderno", "d6d1c8|c9c2b4|plant", "f20", "", "REF", "", "full"]
                 ]
             },
             {
@@ -2561,30 +2565,37 @@ function q() {
 
 // MUROS (fórmula nueva, aún apagada): se enciende desde el Sheet (pestaña Parámetros → "Usar fórmula nueva de muros" = Sí, y Publicar tarifas).
 // Mientras on sea false, los 3 muros se calculan como siempre (precio por m² × área construida).
-//   Muros Lisos / Acabado Industrial = área privada × altura × precio por m² de muro
-//   Muros Especiales = (área privada × altura − muro especial) × precio por m² + (muro especial) × precio del muro especial
-var MUROS = { on: false, h: 2.4, liso: 90000, ind: 80000, base: 90000, esp: 160000, dw: 2.6, dh: 2.4 };
+//   Muros Lisos = área privada × altura × precio por m² de muro
+//   Acabado Industrial = (área privada × altura − 10 m²) × precio por m² de muro
+//   Muros Especiales = (área privada × altura × precio por m² de muro) + valor global fijo de $1.500.000
+// espFijo = valor global fijo (COP) que suma Muros con Acabados Especiales; indDesc = m² de descuento del Acabado Industrial. Ambos los define INNOVAPRO y viven en el código.
+var MUROS = { on: false, h: 2.4, liso: 65750, ind: 65750, indDesc: 10, espFijo: 1500000, base: 65750, esp: 160000, dw: 2.6, dh: 2.4 };
 var MUROS_TIPO = { "Muros Lisos – Estuco y Pintura": "liso", "Acabado Industrial – Muros Mixtos": "ind", "Muros con Acabados Especiales": "esp" };
 function murosValor(o, priv) {
     var t = MUROS_TIPO.hasOwnProperty(o[0]) ? MUROS_TIPO[o[0]] : "";
     if (!t) return null;
     var m = priv * MUROS.h;
     if (t === "liso") return m * MUROS.liso;
-    if (t === "ind") return m * MUROS.ind;
-    var e = MUROS.dw * MUROS.dh;
-    return Math.max(m - e, 0) * MUROS.base + e * MUROS.esp;
+    // Acabado Industrial = (área privada × altura − 10 m² de descuento) × precio por m² de muro. Los 10 m² (MUROS.indDesc) son la constante de descuento definida por INNOVAPRO (ladrillo a la vista que se conserva).
+    if (t === "ind") return Math.max(m - MUROS.indDesc, 0) * MUROS.ind;
+    // Muros con Acabados Especiales = (área privada × altura × precio por m² de muro) + valor global fijo (MUROS.espFijo).
+    return m * MUROS.base + MUROS.espFijo;
 }
 
 // line(opción) = PRECIO de una opción para ESTE inmueble, según su unidad (en pisos nuevos incluye el guardaescobas):
-//   m2 → precio × metros cuadrados | ban → precio × baños | hab → precio × habitaciones secundarias (total − 1) | f → precio fijo
+//   piso → precio × (área privada − 3 m² × baños) | priv → precio × m² de área privada | m2 → precio × metros cuadrados | ban → precio × baños | hab → precio × habitaciones secundarias (total − 1) | f → precio fijo
 function line(o) {
     var s = q();
-    if (MUROS.on) {
+    // Los tres muros usan SIEMPRE su fórmula (precios en Sheet → Parámetros).
+    var mt = MUROS_TIPO.hasOwnProperty(o[0]) ? MUROS_TIPO[o[0]] : "";
+    if (mt) {
         var mv = murosValor(o, s.priv);
         if (mv !== null) return mv;
     }
     // o[7] = guardaescobas incluido (COP/m²), solo en pisos nuevos; se suma al precio del piso, sin cobrarse aparte.
-    return o[3] === "m2" ? (o[2] + (o[7] || 0)) * s.m2 : o[3] === "ban" ? o[2] * s.ban : o[3] === "hab" ? o[2] * Math.max(s.hab - 1, 0) : o[2];
+    // priv → precio × m² de ÁREA PRIVADA (p. ej. Cielo Raso Plano en Drywall).
+    // piso → precio × (área privada − 3 m² por cada baño), mínimo 0 (p. ej. Cerámica Estándar: los baños llevan su propio enchape). Ya incluye el guardaescobas: no suma o[7].
+    return o[3] === "piso" ? o[2] * Math.max(s.priv - s.ban * 3, 0) : o[3] === "priv" ? o[2] * s.priv : o[3] === "m2" ? (o[2] + (o[7] || 0)) * s.m2 : o[3] === "ban" ? o[2] * s.ban : o[3] === "hab" ? o[2] * Math.max(s.hab - 1, 0) : o[2];
 }
 
 // sub(i) = subtotal del paso i: suma el precio de lo elegido en cada sección (ignorando las que "no aplican").
@@ -2601,9 +2612,17 @@ function qn(i, j) {
     var n = Math.floor(+QTY[i + "-" + j]);
     return n >= 1 && n <= 10 ? n : 1;
 }
+// alcBase(paso): valor del alcance elegido (solo en Baños: cabina o completo), que se suma al precio del material.
+function alcBase(i) {
+    var a = S[i].secs[0], k = sel[i][0];
+    return a.alc && k > -1 ? line(a.o[k]) : 0;
+}
 function lineQ(i, j) {
     var c = S[i].secs[j];
-    return line(c.o[eff(i, j)]) * (c.qty ? qn(i, j) : 1);
+    // alc: el alcance del enchape no cobra por sí solo (su valor se suma al material). suma: material + valor del alcance elegido.
+    if (c.alc)
+        return 0;
+    return (line(c.o[eff(i, j)]) + (c.suma ? alcBase(i) : 0)) * (c.qty ? qn(i, j) : 1);
 }
 // Texto que se agrega al nombre de la opción cuando la cantidad es mayor a 1: " (x2)".
 function qs(i, j) {
@@ -2630,12 +2649,13 @@ function total() {
 
 // REGLAS DE DEPENDENCIA. off(paso, sección) devuelve true cuando una sección NO aplica:
 //   · Pisos → la pregunta de preparación de superficie solo aplica si se eligió un piso nuevo (no "Mantener Piso Existente").
+//   · Baños → el tipo de superficie solo aplica si ya eligió "Solo en la cabina" o "Enchape completo" (no con "Mantener enchape existente").
 //   · Carpintería → el walk-in opcional no aplica si la habitación principal ya es "Walk-in closet".
 // Para agregar otra regla, añade otra condición con "||".
 // REGLAS: la preparación de superficie solo aplica con piso nuevo; el walk-in opcional no se combina con el "Walk-in closet" de la habitación principal
 function off(i, j) {
     var k = S[i].k;
-    return (k === "Pisos" && j === 1 && sel[i][0] < 1) || (k === "Carpintería" && j === 2 && sel[i][0] === 2);
+    return (k === "Pisos" && j === 1 && sel[i][0] < 1) || (k === "Carpintería" && j === 2 && sel[i][0] === 2) || (k === "Baños" && j === 1 && (sel[i][0] < 0 || sel[i][0] === 2));
 }
 
 // eff(paso, sección) = opción realmente válida: -1 (ninguna) si la sección no aplica; si no, la elegida.
@@ -2699,10 +2719,13 @@ var SHOW_CARD_PRICE = true;
 
 // priceTag(o): etiqueta de precio de una tarjeta. Muestra el valor de ESA actividad para el apartamento del cliente
 // (ya multiplicado por sus m², baños o habitaciones), nunca el precio por m². Usa line(o), así que cuando cargues tus tarifas se actualiza solo.
-function priceTag(o) {
+function priceTag(o, c) {
     if (!SHOW_CARD_PRICE)
         return "";
-    var v = line(o);
+    // Alcance del enchape: sin cifra; el precio aparece al escoger el material.
+    if (c && c.alc && line(o) > 0)
+        return '<div class="pr z"><small>Valor estimado</small><span class="zv">Precio según el material</span></div>';
+    var v = line(o) + (c && c.suma ? alcBase(cur - 1) : 0);
     if (v > 0)
         return '<div class="pr"><small>Valor estimado</small><b><i class="cu">$</i><i class="nu">' + cop(v).slice(1) + '</i><em class="cc">COP</em></b></div>';
     if (o[8] === "OTRO")
@@ -2722,6 +2745,9 @@ function pick(j, k) {
     sel[cur - 1][j] = (c.opt && sel[cur - 1][j] === k) ? -1 : k;
     // La preparación queda asociada al material: si el cliente vuelve a "Mantener Piso Existente", se borra su respuesta.
     if (S[cur - 1].k === "Pisos" && j === 0 && k === 0)
+        sel[cur - 1][1] = -1;
+    // Si vuelve a "Mantener enchape existente", se borra el material elegido.
+    if (S[cur - 1].k === "Baños" && j === 0 && k === 2)
         sel[cur - 1][1] = -1;
     PREPERR = false;
     render();
@@ -2922,7 +2948,7 @@ function stepV() {
                 o[1] +
                 '</p><button type="button" class="vm" tabindex="-1" onclick="vmTgl(event,this)">Ver más</button>' +
                 (o[4] ? '<span class="ch">' + o[4] + '</span>' : '') +
-                (c.qty ? priceTag(o).replace("Valor estimado", "Valor por lámpara") : priceTag(o)) +
+                (c.qty ? priceTag(o, c).replace("Valor estimado", "Valor por lámpara") : priceTag(o, c)) +
                 '<button type="button" class="add' + (on ? ' in' : '') + '" tabindex="-1"' + (dis ? ' disabled' : '') + '>' +
                 (dis ? 'No aplica' : on ? '✓ En el carrito' : 'Agregar<span class="al"> al carrito</span>') +
                 '</button></div></div>';
@@ -3238,7 +3264,7 @@ function msgFull(pedida) {
         s.secs.forEach(function (c, j) {
             if (eff(i, j) > -1) {
                 var o = c.o[eff(i, j)];
-                l.push("• " + s.k + " – " + (o[9] || o[0]) + qs(i, j) + (o[2] ? ": " + cop(lineQ(i, j)) : ""));
+                l.push("• " + s.k + " – " + (o[9] || o[0]) + qs(i, j) + (lineQ(i, j) ? ": " + cop(lineQ(i, j)) : ""));
             }
         });
     });
@@ -3594,7 +3620,7 @@ window.__innoCat = function (d) {
         if (P && typeof P === "object") {
             var ok = function (v, a, b) { return typeof v === "number" && isFinite(v) && v >= a && v <= b; };
             if ((P.usar === "Sí" || P.usar === "No") && ok(P.h, 1.8, 4) && ok(P.dw, 0.5, 6) && ok(P.dh, 0.5, 6) && ok(P.liso, 0, 5e8) && ok(P.ind, 0, 5e8) && ok(P.base, 0, 5e8) && ok(P.esp, 0, 5e8)) {
-                var nuevo = { on: P.usar === "Sí", h: P.h, liso: P.liso, ind: P.ind, base: P.base, esp: P.esp, dw: P.dw, dh: P.dh };
+                var nuevo = { on: P.usar === "Sí", h: P.h, liso: P.liso, ind: P.ind, indDesc: MUROS.indDesc, espFijo: MUROS.espFijo, base: P.base, esp: P.esp, dw: P.dw, dh: P.dh };
                 for (var kk in nuevo) { if (MUROS[kk] !== nuevo[kk]) n++; }
                 MUROS = nuevo;
             }
