@@ -2149,33 +2149,34 @@ var S = [
             {
                 // alc: sección sin precio propio; el precio se muestra y se cobra al escoger el material (sección "Tipo de superficie", suma:1).
                 n: "Alcance del enchape",
-                s: "Primero elige dónde va el enchape. El precio lo verás al escoger el material.",
+                s: "¿Solo la ducha o todo el baño? Con 'Solo en la cabina' enchapamos la zona de la ducha. Con 'Enchape completo' enchapamos todo el baño, de piso a techo, y por eso el valor es mayor. Verás tu precio en el siguiente paso.",
                 i: "🚿",
                 alc: 1,
                 o: [
                     ["Solo en la cabina", "Enchape en la zona de ducha y pintura antihumedad en el resto.",
-                        2400000, "ban", "Práctica y económica", "e4ddd0|d8cdb8|shower", "f14", "", "", "", "full"],
+                        0, "ban", "Práctica y económica", "e4ddd0|d8cdb8|shower", "f14", "", "", "", "full"],
                     ["Enchape completo", "Enchape de piso a techo en todo el baño. Mayor protección y estética.",
-                        4200000, "ban", "Premium y duradero", "e8dfcf|d8cdb8|tub,mirror", "f15", "", "", "", "full"],
+                        0, "ban", "Premium y duradero", "e8dfcf|d8cdb8|tub,mirror", "f15", "", "", "", "full"],
                     // Opción de conservar lo existente: valor $0 por naturaleza (no se ejecuta obra), igual que los demás "Mantener".
                     ["Mantener enchape existente", "Conservamos el enchape del baño entregado por la constructora, siempre que se encuentre en buenas condiciones.",
                         0, "f", "Sin obra de enchape", "e4ddd0|d8cdb8|tile", "", "", "", "", "full"]
                 ]
             },
             {
-                // suma:1 = el precio de cada material incluye el del alcance elegido antes (cabina o completo). hid:1 = solo aparece si ya eligió un alcance con enchape.
+                // suma:1 = el precio del material depende del alcance elegido antes. Unidad "enc": m² de enchape por baño (ENC.cab o ENC.comp) × precio por m² × baños.
+                // o[2] = precio por m² con "Solo en la cabina"; o[7] = precio por m² con "Enchape completo". hid:1 = solo aparece si ya eligió un alcance con enchape.
                 n: "Tipo de superficie",
-                s: "Material para pisos y paredes.",
+                s: "Material para pisos y paredes. El precio incluye el alcance que elegiste: solo la cabina o todo el baño.",
                 i: "◻️",
                 suma: 1,
                 hid: 1,
                 o: [
                     ["Cerámica", "Línea Esencial: resistente, fácil de limpiar y de excelente costo-beneficio.",
-                        600000, "ban", "Práctica y funcional", "e6e0d3|d9d0bd|tile,plant", "f18", "", "", "", "full"],
+                        150000, "enc", "Práctica y funcional", "e6e0d3|d9d0bd|tile,plant", "f18", 150000, "", "", "full"],
                     ["Porcelanato", "Línea Platinum: alta definición, mayor dureza, acabado superior.",
-                        1100000, "ban", "Elegancia y sofisticación", "ece4d6|e3d8c4|tile", "f19", "", "", "", "full"],
+                        180000, "enc", "Elegancia y sofisticación", "ece4d6|e3d8c4|tile", "f19", 180000, "", "", "full"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Microcemento", "Acabado continuo sin juntas, de aspecto moderno y fácil limpieza.", 2900000, "ban", "Continuo y moderno", "d6d1c8|c9c2b4|plant", "f20", "", "REF", "", "full"]
+                    ["Microcemento", "Acabado continuo sin juntas, de aspecto moderno y fácil limpieza.", 180000, "enc", "Continuo y moderno", "d6d1c8|c9c2b4|plant", "f20", 190000, "REF", "", "full"]
                 ]
             },
             {
@@ -2190,8 +2191,8 @@ var S = [
                 ]
             },
             {
-                n: "Mobiliario",
-                s: "El mueble del lavamanos.",
+                n: "Mobiliario: muebles inferiores",
+                s: "Elige el mueble inferior del lavamanos, el que va debajo del mesón.",
                 i: "🗄️",
                 o: [
                     ["Mueble Flotante Moderno", "Ligero, estético y fácil de limpiar. Aporta amplitud visual.",
@@ -2199,9 +2200,7 @@ var S = [
                     ["Mueble de baño completo", "Mueble amplio suspendido en la pared de extremo a extremo, con puertas y cajones para guardar, mesón y lavamanos, dejando el piso libre.",
                         950000, "ban", "Espacio y capacidad", "ece6da|d8cdb8|vanity", "f22", "", "", "", "full"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO): el precio 0 es un marcador; falta la tarifa real por baño.
-                    ["Mueble inferior con mesón en guitarra", "Mueble inferior con mesón en guitarra, que se extiende para aprovechar mejor el espacio del baño.", 1500000, "ban", "Aprovecha el espacio", "e4ddd0|d8cdb8|vanity", "f23", "", "REF", "", "full"],
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Mueble superior con almacenamiento", "Mueble adicional superior para almacenamiento, según el diseño seleccionado para el baño.", 650000, "ban", "Más almacenamiento", "e8dfcf|d8cdb8|vanity,mirror", "f24", "", "REF", "", "full"]
+                    ["Mueble inferior con mesón en guitarra", "Mueble inferior con mesón en guitarra, que se extiende para aprovechar mejor el espacio del baño.", 1500000, "ban", "Aprovecha el espacio", "e4ddd0|d8cdb8|vanity", "f23", "", "REF", "", "full"]
                 ]
             },
             {
@@ -2216,8 +2215,8 @@ var S = [
                 ]
             },
             {
-                n: "El espejo",
-                s: "Elige el estilo del espejo.",
+                n: "Espejo o mueble superior",
+                s: "Elige uno: un espejo o un mueble superior con almacenamiento.",
                 i: "🪞",
                 o: [
                     ["Espejo con iluminación LED", "Toque moderno, iluminación ideal y ahorro energético.",
@@ -2225,7 +2224,9 @@ var S = [
                     ["Espejo minimalista tradicional", "Diseño limpio y clásico que nunca pasa de moda.",
                         220000, "ban", "Simple y atemporal", "e8dfcf|d8cdb8|mirror", "f28", "", "", "", "full"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Espejo con entrepaños e iluminación", "Espejo integrado con entrepaños para almacenamiento y sistema de iluminación.", 780000, "ban", "Almacenamiento y luz", "e8dfcf|d8cdb8|mirror,led,vanity", "f29", "", "REF", "", "full"]
+                    ["Espejo con entrepaños e iluminación", "Espejo integrado con entrepaños para almacenamiento y sistema de iluminación.", 780000, "ban", "Almacenamiento y luz", "e8dfcf|d8cdb8|mirror,led,vanity", "f29", "", "REF", "", "full"],
+                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
+                    ["Mueble superior con almacenamiento", "Mueble adicional superior para almacenamiento, según el diseño seleccionado para el baño.", 650000, "ban", "Más almacenamiento", "e8dfcf|d8cdb8|vanity,mirror", "f24", "", "REF", "", "full"]
                 ]
             }
         ]
@@ -2612,17 +2613,21 @@ function qn(i, j) {
     var n = Math.floor(+QTY[i + "-" + j]);
     return n >= 1 && n <= 10 ? n : 1;
 }
-// alcBase(paso): valor del alcance elegido (solo en Baños: cabina o completo), que se suma al precio del material.
-function alcBase(i) {
-    var a = S[i].secs[0], k = sel[i][0];
-    return a.alc && k > -1 ? line(a.o[k]) : 0;
+// ENC = m² de enchape POR BAÑO que define INNOVAPRO (viven en el código): cab = solo la cabina, comp = enchape completo.
+var ENC = { cab: 12, comp: 20 };
+// encPrice(paso, material) = m² de enchape del alcance elegido × precio por m² de ese material (o[2] cabina, o[7] completo) × cantidad de baños.
+function encPrice(i, o) {
+    var k = sel[i][0];
+    if (!o || k < 0 || k > 1)
+        return 0;
+    return (k === 0 ? ENC.cab * o[2] : ENC.comp * (o[7] || 0)) * q().ban;
 }
 function lineQ(i, j) {
     var c = S[i].secs[j];
     // alc: el alcance del enchape no cobra por sí solo (su valor se suma al material). suma: material + valor del alcance elegido.
     if (c.alc)
         return 0;
-    return (line(c.o[eff(i, j)]) + (c.suma ? alcBase(i) : 0)) * (c.qty ? qn(i, j) : 1);
+    return (c.suma ? encPrice(i, c.o[eff(i, j)]) : line(c.o[eff(i, j)])) * (c.qty ? qn(i, j) : 1);
 }
 // Texto que se agrega al nombre de la opción cuando la cantidad es mayor a 1: " (x2)".
 function qs(i, j) {
@@ -2723,9 +2728,9 @@ function priceTag(o, c) {
     if (!SHOW_CARD_PRICE)
         return "";
     // Alcance del enchape: sin cifra; el precio aparece al escoger el material.
-    if (c && c.alc && line(o) > 0)
-        return '<div class="pr z"><small>Valor estimado</small><span class="zv">Precio según el material</span></div>';
-    var v = line(o) + (c && c.suma ? alcBase(cur - 1) : 0);
+    if (c && c.alc && !/^Mantener/.test(o[0]))
+        return '<div class="pr z"><small>Valor estimado</small><span class="zv">Depende del material que escojas</span></div>';
+    var v = c && c.suma ? encPrice(cur - 1, o) : line(o);
     if (v > 0)
         return '<div class="pr"><small>Valor estimado</small><b><i class="cu">$</i><i class="nu">' + cop(v).slice(1) + '</i><em class="cc">COP</em></b></div>';
     if (o[8] === "OTRO")
