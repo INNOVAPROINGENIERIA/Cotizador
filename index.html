@@ -1233,6 +1233,23 @@ a.bb {
     text-align: center;
     font-size: 18px;
 }
+.mqs { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:8px; padding:6px; border:1.5px solid var(--g2); border-radius:12px; background:#fff; }
+.mqs button { width:44px; height:44px; border-radius:50%; border:1.5px solid var(--g); background:#fff; color:var(--g); font-size:20px; font-weight:700; line-height:1; cursor:pointer; flex:none; }
+.mqs button:disabled { opacity:.35; cursor:not-allowed; }
+.mqs span { font-size:12.5px; color:var(--mut); text-align:center; }
+.mqs span b { font-size:17px; color:var(--g); }
+.qty.mqt { justify-content:center; }
+.mqi { margin:0 0 12px; padding:12px 14px; border:1px solid var(--g2); border-radius:14px; background:#f6f9f2; font-size:13px; line-height:1.45; }
+.mqi p { margin:0; }
+.mqi .mqc { margin-top:8px; padding:7px 10px; border-radius:10px; background:#fff; border:1px solid var(--g2); font-size:13px; color:var(--g); }
+.mqi .mqc.ok { background:var(--g2); font-weight:600; }
+.mqi .mqn { margin-top:8px; font-weight:600; color:#8a5a00; }
+@media (max-width:380px) { .st { min-width:28px; } .st i { width:28px; height:28px; font-size:12px; } .st.on { min-width:56px; } #stp u { min-width:3px; max-width:8px; } }
+.mqs span { white-space:nowrap; }
+.mqs span i { font-style:normal; }
+.mqs .us { display:none; }
+@media (max-width:560px) { .mqs { padding:5px; gap:2px; } .mqs button { width:44px; height:44px; font-size:22px; } }
+@media (max-width:1180px) { .mqs span { font-size:11px; display:flex; flex-direction:column; align-items:center; line-height:1.1; } .mqs span b { font-size:17px; } .mqs .ul { display:none; } .mqs .us { display:block; } .mqs { padding:5px; gap:2px; } }
 .qty .qt {
     font-size: 13px;
 }
@@ -1487,6 +1504,11 @@ span.ch { font-size:12px; }
 .ob .pr small { margin:0; font-size:11px; color:var(--mut); }
 .ob .pr .zv { font-size:15px; font-weight:600; color:var(--g); line-height:1.35; padding:3px 0 2px; }
 .ob .ch { margin-top:2px; }
+/* Ficha de datos clave de la tarjeta (o[12]): líneas cortas siempre visibles, con marca de verificación. */
+.ob .fch { list-style:none; margin:8px 0 6px; padding:0; display:flex; flex-direction:column; gap:3px; }
+.ob .fch li { position:relative; padding-left:16px; font-size:12.5px; font-weight:600; line-height:1.3; color:var(--g); }
+.ob .fch li::before { content:"✔"; position:absolute; left:0; top:1px; font-size:10.5px; }
+@media (max-width:560px) { .ob .fch { margin:6px 0 4px; gap:2px; } .ob .fch li { font-size:11px; padding-left:13px; line-height:1.25; font-weight:600; } .ob .fch li::before { font-size:9px; top:2px; } }
 @media (max-width:560px) { .ob .ch { border-radius:10px; padding:4px 9px; line-height:1.25; } }
 
 /* ============================================================================
@@ -1603,7 +1625,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
             <h1>Comencemos a diseñar <em>tu próximo hogar</em></h1>
             <p class="sub">Cuéntanos sobre tu inmueble para ofrecerte una cotización más precisa. 🌿</p>
         </div>
-        <div class="nota" style="margin-bottom:14px"><span>ℹ️</span><div><b>Esto es una estimación inicial.</b> Sirve para darte una idea de la inversión; no es una cotización formal. El valor final depende de las medidas exactas, los materiales y el diseño de tu proyecto, y lo validamos contigo en la videoconferencia con el especialista.</div></div>
+        <div class="nota" style="margin-bottom:14px"><span>ℹ️</span><div><b>Esto es una estimación inicial.</b> Sirve para darte una idea de la inversión; no es una cotización formal. El valor final depende de las medidas exactas, los materiales y el diseño de tu proyecto, y lo validamos contigo en la videoconferencia con el arquitecto o ingeniero.</div></div>
         <!-- ================================================================
              PASO 1 · INFORMACIÓN. Hay dos diseños guardados (se elige con SECCION_INFORMACION, en la PARTE 9 del JavaScript):
                · "2"        = SECCIÓN INFORMACIÓN 2 (diseño nuevo, en 3 bloques)
@@ -1956,7 +1978,7 @@ function subr(t) {
 // En el catálogo, la posición 6 de cada opción es la CLAVE de su foto ("f12"); FOT["f12"] guarda la foto cuando llega.
 // Si fotos.js no carga, el cotizador funciona igual con los dibujos. Si cambias las fotos, cambia la versión (FOTOS_V) para que los navegadores descarguen la nueva.
 var FOT = {};
-var FOTOS_V = "20261228";
+var FOTOS_V = "20261231";
 function fsrc(o) {
     return o[6] ? (FOT[o[6]] || "") : "";
 }
@@ -2074,7 +2096,7 @@ var S = [
                         // FOTO incrustada en el archivo
                         "f2"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Muros con Acabados Especiales", "Un muro central en microcemento, con acabado continuo que resalta el espacio, acompañado de paredes lisas y pintadas en el resto. Durante la videoconferencia puedes cambiarlo por papel de colgadura u otro material, y el especialista ajustará el valor.", 65750, "m2", "Microcemento", "cfc7ba|c2b9a6|beam,plant", "f3", "", "REF"]
+                    ["Muros con Acabados Especiales", "Un muro central en microcemento, con acabado continuo que resalta el espacio, acompañado de paredes lisas y pintadas en el resto.", 65750, "m2", "Microcemento", "cfc7ba|c2b9a6|beam,plant", "f3", "", "", "", "", "", ["Puedes cambiar el material en la videoconferencia", "El arquitecto o ingeniero ajusta el valor"]]
                 ]
             },
             {
@@ -2088,11 +2110,11 @@ var S = [
                         // FOTO incrustada (la posición 10 = encuadre de la foto dentro de la tarjeta)
                         "f4", "", "", "", "center 12%"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Cielo Raso Decorativo en Drywall", "Techo falso con relieves y bordes ocultos para integrar luces indirectas y darle un diseño moderno al espacio.", 150000, "priv", "Con personalidad", "efe3cf|cdb48f|led,sofa", "f5", "", "REF", "", "center 6%"],
+                    ["Cielo Raso Decorativo en Drywall", "Techo falso con relieves y bordes ocultos para integrar luces indirectas y darle un diseño moderno al espacio.", 150000, "priv", "Con personalidad", "efe3cf|cdb48f|led,sofa", "f5", "", "", "", "center 6%"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Techo liso y pintado (estucado)", "Alisa el techo que entrega la constructora para dejarlo parejo y listo para pintar, conservando las luminarias originales sin modificarlas.", 32000, "m2", "Liso y uniforme", "e9e2d3|cdb48f|sofa", "f6", "", "REF", "", "center 30%"],
+                    ["Techo liso y pintado (estucado)", "Alisa el techo que entrega la constructora para dejarlo parejo y listo para pintar.", 80000, "priv", "Liso y uniforme", "e9e2d3|cdb48f|sofa", "f6", "", "", "", "center 30%", "", ["Se conservan las luminarias originales"]],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO): el precio 0 es un marcador; falta la tarifa real por m² de INNOVAPRO.
-                    ["Techo en Carraplast", "Aplica un recubrimiento con relieve fino y resistente que disimula imperfecciones y aporta textura al techo.", 50000, "priv", "Texturizado", "e4dccd|cdb48f|beam,sofa", "f7", "", "REF", "", "center 30%"]
+                    ["Techo en Carraplast", "Aplica un recubrimiento con relieve fino y resistente que disimula imperfecciones y aporta textura al techo.", 50000, "priv", "Texturizado", "e4dccd|cdb48f|beam,sofa", "f7", "", "", "", "center 30%"]
                 ]
             }
         ]
@@ -2112,28 +2134,28 @@ var S = [
                 // Posición 7 de cada opción (solo pisos nuevos) = guardaescobas INCLUIDO, en COP por m². Usa la tarifa que ya existía
                 // ("A juego con el piso" = 4500). Se suma dentro del valor del piso: no es una actividad aparte, así que no se duplica.
                 o: [
-                    ["Mantener Piso Existente", "Conserva el piso actual del apartamento si está en buen estado y no requiere cambio; no aplica si el espacio no viene con piso.",
-                        0, "f", "Económica", "e4dccb|cdb48f|plank", "", "", "", "", "full"],
-                    ["Cerámica Estándar", "Opción funcional, resistente y fácil de limpiar para el uso diario, con su remate inferior (guardaescobas) incluido.",
-                        145000, "piso", "Económica y funcional", "e8e2d6|d9d0bd|tile", "f9", 4500, "", "", "full"],
-                    ["Piso SPC Premium", "Apariencia de madera cálida, resistente al agua y al ruido de pasos, ideal para mayor comodidad; incluye su remate inferior.",
-                        135000, "piso", "Confort y durabilidad", "ece2d0|d2b283|plank,sofa", "f10", 4500, "", "", "full"],
-                    ["Porcelanato Gran Formato", "Elegante, brillante y con juntas mínimas o invisibles. Incluye su respectivo guardaescobas.",
-                        180000, "piso", "Máximo nivel de acabado", "efe9de|e6dfd0|tile,sofa", "f11", 4500, "", "", "full"]
+                    ["Mantener Piso Existente", "Conserva el piso actual del apartamento si está en buen estado y no requiere cambio.",
+                        0, "f", "Económica", "e4dccb|cdb48f|plank", "", "", "", "", "full", "", ["No aplica si el espacio no viene con piso"]],
+                    ["Cerámica Estándar", "Opción funcional, resistente y fácil de limpiar para el uso diario.",
+                        145000, "piso", "Económica y funcional", "e8e2d6|d9d0bd|tile", "f9", 4500, "", "", "full", "", ["Guardaescobas incluido"]],
+                    ["Piso SPC Premium", "Apariencia de madera cálida, resistente al agua y al ruido de pasos, ideal para mayor comodidad.",
+                        135000, "piso", "Confort y durabilidad", "ece2d0|d2b283|plank,sofa", "f10", 4500, "", "", "full", "", ["Guardaescobas incluido"]],
+                    ["Porcelanato Gran Formato", "Elegante, brillante y con juntas mínimas o invisibles.",
+                        180000, "piso", "Máximo nivel de acabado", "efe9de|e6dfd0|tile,sofa", "f11", 4500, "", "", "full", "", ["Guardaescobas incluido"]]
                 ]
             },
             {
                 // Pregunta obligatoria que SOLO aparece con un piso nuevo (req = obligatoria, hid = se oculta si no aplica)
                 n: "¿Qué preparación requiere la superficie para instalar tu nuevo piso?",
-                s: "Selecciona la alternativa que mejor se adapte a las condiciones actuales de tu apartamento. La necesidad de preparación se validará con nuestro especialista.",
+                s: "Selecciona la alternativa que mejor se adapte a las condiciones actuales de tu apartamento. La necesidad de preparación se validará con nuestro arquitecto o ingeniero.",
                 i: "🛠️",
                 req: 1,
                 hid: 1,
                 o: [
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO): falta la tarifa real por m² del alisado y nivelación.
-                    ["Alisado y Nivelación de Superficie", "Se requiere cuando el piso del apartamento está por debajo del nivel del pasillo de la torre o presenta desniveles que deben corregirse antes de instalar el nuevo acabado.", 80000, "priv", "Corrige desniveles", "e9dfcc|cdb48f|plank", "f12", "", "REF"],
-                    ["Instalación sobre Piso Existente", "Permite instalar el nuevo acabado sobre el piso actual, siempre que se encuentre firme, nivelado y en condiciones técnicas adecuadas.",
-                        0, "f", "Sin obra adicional", "e4dccb|cdb48f|tile", "f13", "", "", "", "center 12%"]
+                    ["Alisado y Nivelación de Superficie", "Se requiere cuando el piso del apartamento está por debajo del nivel del pasillo de la torre o presenta desniveles que deben corregirse antes de instalar el nuevo acabado.", 80000, "priv", "Corrige desniveles", "e9dfcc|cdb48f|plank", "f12", "", ""],
+                    ["Instalación sobre Piso Existente", "Permite instalar el nuevo acabado sobre el piso actual.",
+                        0, "f", "Sin obra adicional", "e4dccb|cdb48f|tile", "f13", "", "", "", "center 12%", "", ["Solo si el piso está firme y nivelado"]]
                 ]
             }
         ]
@@ -2149,17 +2171,17 @@ var S = [
             {
                 // alc: sección sin precio propio; el precio se muestra y se cobra al escoger el material (sección "Tipo de superficie", suma:1).
                 n: "Alcance del enchape",
-                s: "¿Solo la ducha o todo el baño? Con 'Solo en la cabina' enchapamos la zona de la ducha. Con 'Enchape completo' enchapamos todo el baño, de piso a techo, y por eso el valor es mayor. Verás tu precio en el siguiente paso.",
+                s: "¿Solo la ducha o todo el baño? 'Solo en la cabina' enchapa la ducha; 'Enchape completo' enchapa todo el baño, de piso a techo. Verás tu precio en el siguiente paso.",
                 i: "🚿",
                 alc: 1,
                 o: [
-                    ["Solo en la cabina", "Enchape en la zona de ducha y pintura antihumedad en el resto.",
-                        0, "ban", "Práctica y económica", "e4ddd0|d8cdb8|shower", "f14", "", "", "", "full"],
-                    ["Enchape completo", "Enchape de piso a techo en todo el baño. Mayor protección y estética.",
-                        0, "ban", "Premium y duradero", "e8dfcf|d8cdb8|tub,mirror", "f15", "", "", "", "full"],
+                    ["Solo en la cabina", "Enchape en la zona de ducha y pintura antihumedad en el resto del baño.",
+                        0, "ban", "Práctica y económica", "e4ddd0|d8cdb8|shower", "f14", "", "", "", "full", "", ["Solo la ducha enchapada"]],
+                    ["Enchape completo", "Mayor protección y estética para todo tu baño.",
+                        0, "ban", "Premium y duradero", "e8dfcf|d8cdb8|tub,mirror", "f15", "", "", "", "full", "", ["Enchape de piso a techo"]],
                     // Opción de conservar lo existente: valor $0 por naturaleza (no se ejecuta obra), igual que los demás "Mantener".
-                    ["Mantener enchape existente", "Conservamos el enchape del baño entregado por la constructora, siempre que se encuentre en buenas condiciones.",
-                        0, "f", "Sin obra de enchape", "e4ddd0|d8cdb8|tile", "", "", "", "", "full"]
+                    ["Mantener enchape existente", "Conservamos el enchape del baño entregado por la constructora.",
+                        0, "f", "Sin obra de enchape", "e4ddd0|d8cdb8|tile", "", "", "", "", "full", "", ["Solo si está en buenas condiciones"]]
                 ]
             },
             {
@@ -2176,7 +2198,7 @@ var S = [
                     ["Porcelanato", "Línea Platinum: alta definición, mayor dureza, acabado superior.",
                         180000, "enc", "Elegancia y sofisticación", "ece4d6|e3d8c4|tile", "f19", 180000, "", "", "full"],
                     // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Microcemento", "Acabado continuo sin juntas, de aspecto moderno y fácil limpieza.", 180000, "enc", "Continuo y moderno", "d6d1c8|c9c2b4|plant", "f20", 190000, "REF", "", "full"]
+                    ["Microcemento", "Acabado continuo sin juntas, de aspecto moderno y fácil limpieza.", 180000, "enc", "Continuo y moderno", "d6d1c8|c9c2b4|plant", "f20", 190000, "", "", "full"]
                 ]
             },
             {
@@ -2184,10 +2206,8 @@ var S = [
                 s: "Selecciona cómo deseas la cabina de tu baño.",
                 i: "🚪",
                 o: [
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO): el precio 0 es un marcador; falta la tarifa real por baño.
-                    ["Cabina con nicho", "Cabina de baño con nicho integrado en la zona de ducha para organizar productos de aseo.", 1750000, "ban", "Orden y practicidad", "e4ddd0|d8cdb8|shower,led", "f16", "", "REF", "", "wide"],
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Cabina sin nicho", "Cabina de baño con diseño convencional, sin nicho integrado.", 1350000, "ban", "Diseño convencional", "e4ddd0|d8cdb8|shower", "f17", "", "REF", "", "wide"]
+                    ["Cabina con nicho", "Cabina de baño con nicho integrado en la zona de ducha para organizar productos de aseo.", 450000, "ban", "Orden y practicidad", "e4ddd0|d8cdb8|shower,led", "f16", "", "", "", "wide"],
+                    ["Cabina sin nicho", "Cabina de baño con diseño convencional, sin nicho integrado.", 0, "f", "Diseño convencional", "e4ddd0|d8cdb8|shower", "f17", "", "", "", "wide"]
                 ]
             },
             {
@@ -2196,37 +2216,34 @@ var S = [
                 i: "🗄️",
                 o: [
                     ["Mueble Flotante Moderno", "Ligero, estético y fácil de limpiar. Aporta amplitud visual.",
-                        1100000, "ban", "Moderno y liviano", "e8dfcf|d8cdb8|vanity", "f21", "", "", "", "full"],
+                        1300000, "ban", "Moderno y liviano", "e8dfcf|d8cdb8|vanity", "f21", "", "", "", "full"],
                     ["Mueble de baño completo", "Mueble amplio suspendido en la pared de extremo a extremo, con puertas y cajones para guardar, mesón y lavamanos, dejando el piso libre.",
-                        950000, "ban", "Espacio y capacidad", "ece6da|d8cdb8|vanity", "f22", "", "", "", "full"],
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO): el precio 0 es un marcador; falta la tarifa real por baño.
-                    ["Mueble inferior con mesón en guitarra", "Mueble inferior con mesón en guitarra, que se extiende para aprovechar mejor el espacio del baño.", 1500000, "ban", "Aprovecha el espacio", "e4ddd0|d8cdb8|vanity", "f23", "", "REF", "", "full"]
+                        3500000, "ban", "Espacio y capacidad", "ece6da|d8cdb8|vanity", "f22", "", "", "", "full", "", ["Largo máximo: 2 metros"]],
+                    ["Mueble inferior con mesón en guitarra", "Mueble inferior con mesón en guitarra, que se extiende para aprovechar mejor el espacio del baño.", 2200000, "ban", "Aprovecha el espacio", "e4ddd0|d8cdb8|vanity", "f23", "", "", "", "full"]
                 ]
             },
             {
                 n: "Tipo de poceta",
-                s: "Selecciona cómo deseas la poceta del lavamanos.",
+                s: "Selecciona cómo deseas la poceta del lavamanos. Cualquiera que elijas está incluida en el valor del mueble inferior.",
                 i: "🚰",
                 o: [
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO): el precio 0 es un marcador; falta la tarifa real por baño.
-                    ["Poceta de sobreponer", "Poceta que se apoya sobre el mesón, como pieza independiente.", 380000, "ban", "Se apoya sobre el mesón", "e8dfcf|d8cdb8|vanity", "f25", "", "REF", "", "wide"],
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Poceta embebida en el mismo material", "Poceta integrada al mesón, en el mismo material, para un acabado continuo.", 850000, "ban", "Acabado continuo", "ece6da|d8cdb8|vanity,tub", "f26", "", "REF", "", "wide"]
+                    ["Poceta de sobreponer", "Poceta que se apoya sobre el mesón, como pieza independiente.", 0, "f", "Se apoya sobre el mesón", "e8dfcf|d8cdb8|vanity", "f25", "", "", "", "wide"],
+                    ["Poceta embebida en el mismo material", "Poceta integrada al mesón, en el mismo material, para un acabado continuo.", 0, "f", "Acabado continuo", "ece6da|d8cdb8|vanity,tub", "f26", "", "", "", "wide"]
                 ]
             },
             {
                 n: "Espejo o mueble superior",
                 s: "Elige uno: un espejo o un mueble superior con almacenamiento.",
                 i: "🪞",
+                cols: 3,   // 5 tarjetas: 3 + 2 en lugar de 4 + 1
                 o: [
                     ["Espejo con iluminación LED", "Toque moderno, iluminación ideal y ahorro energético.",
                         450000, "ban", "Tecnología y estilo", "e8dfcf|d8cdb8|mirror,led", "f27", "", "", "", "full"],
                     ["Espejo minimalista tradicional", "Diseño limpio y clásico que nunca pasa de moda.",
-                        220000, "ban", "Simple y atemporal", "e8dfcf|d8cdb8|mirror", "f28", "", "", "", "full"],
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Espejo con entrepaños e iluminación", "Espejo integrado con entrepaños para almacenamiento y sistema de iluminación.", 780000, "ban", "Almacenamiento y luz", "e8dfcf|d8cdb8|mirror,led,vanity", "f29", "", "REF", "", "full"],
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Mueble superior con almacenamiento", "Mueble adicional superior para almacenamiento, según el diseño seleccionado para el baño.", 650000, "ban", "Más almacenamiento", "e8dfcf|d8cdb8|vanity,mirror", "f24", "", "REF", "", "full"]
+                        300000, "ban", "Simple y atemporal", "e8dfcf|d8cdb8|mirror", "f28", "", "", "", "full"],
+                    ["Espejo con entrepaños e iluminación", "Espejo integrado con entrepaños para almacenamiento y sistema de iluminación.", 800000, "ban", "Almacenamiento y luz", "e8dfcf|d8cdb8|mirror,led,vanity", "f29", "", "", "", "full"],
+                    ["Mueble superior con almacenamiento", "Mueble superior para almacenamiento, según el diseño seleccionado para el baño.", 800000, "ban", "Más almacenamiento", "e8dfcf|d8cdb8|vanity,mirror", "f24", "", "", "", "full"],
+                    ["Espejo gran formato con iluminación", "Espejo rectangular de gran formato que cubre todo el frente del mesón, con iluminación LED que lo enmarca. Amplía visualmente el baño y le da un acabado moderno.", 850000, "ban", "Gran formato e iluminación", "e8dfcf|d8cdb8|mirror,led", "f65", "", "", "", "full"]
                 ]
             }
         ]
@@ -2241,34 +2258,32 @@ var S = [
         secs: [
             {
                 n: "Distribución",
-                s: "La forma de tu cocina integral.",
+                s: "La forma de tu cocina integral. El mesón no está incluido en estos valores: lo escoges en la siguiente sección.",
                 i: "📐",
                 cols: 3,   // 6 tarjetas en 3 columnas (2 filas) para que se vean equilibradas
+                // ml:1 = en o[7] cada distribución guarda sus metros lineales MÁXIMOS (los usa el mesón para calcular su precio; se editan en el Sheet, "Valor 2").
+                ml: 1,
                 o: [
                     ["Cocina integral en L", "Distribución en dos paredes que forman una L, ideal para aprovechar las esquinas y organizar mejor el espacio.",
-                        14500000, "f", "Máximo aprovechamiento", "e8dfcf|d2b283|kitchen", "f30", "", "", "", "wide"],
+                        9100000, "f", "Máximo aprovechamiento", "e8dfcf|d2b283|kitchen", "f30", 8, "", "", "wide", "", ["Hasta 8 metros lineales", "Incluye instalación de electrodomésticos"]],
                     ["Cocina lineal", "Todos los muebles y elementos se organizan sobre una sola pared. Ideal para espacios pequeños.",
-                        11000000, "f", "Compacta y funcional", "ece4d6|d2b283|kitchen", "f31", "", "", "", "wide"],
+                        4100000, "f", "Compacta y funcional", "ece4d6|d2b283|kitchen", "f31", 4, "", "", "wide", "", ["Hasta 4 metros lineales", "Incluye instalación de electrodomésticos"]],
                     ["Mantener existente", "Conservamos la distribución actual de tu cocina, realizando únicamente las modificaciones necesarias.",
-                        0, "f", "Opción económica", "e4ddd0|d2b283|tile", "f32", "", "", "", "wide"],
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO): el precio 0 es un marcador; falta la tarifa real.
-                    ["Cocina en U", "Distribución en tres lados que ofrece más espacio de trabajo y almacenamiento.", 17500000, "f", "Más espacio de trabajo", "e8dfcf|d2b283|kitchen", "f33", "", "REF", "", "wide"],
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Cocina con barra", "Incluye una barra adicional que puede utilizarse como desayunador o espacio para compartir.", 16000000, "f", "Desayunador", "ece4d6|d2b283|kitchen", "f34", "", "REF", "", "wide"],
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO)
-                    ["Cocina con isla", "Incorpora un módulo independiente en el centro de la cocina, ideal para ampliar el área de trabajo y compartir.", 19000000, "f", "Para compartir", "e8dfcf|d2b283|kitchen", "f35", "", "REF", "", "wide"]
+                        2100000, "f", "Opción económica", "e4ddd0|d2b283|tile", "f32", 0, "", "", "wide", "", ["Se conserva tu mueble inferior existente", "Se agrega un mueble superior del mismo largo"]],
+                    ["Cocina en U", "Distribución en tres lados que ofrece más espacio de trabajo y almacenamiento.", 11500000, "f", "Más espacio de trabajo", "e8dfcf|d2b283|kitchen", "f33", 12, "", "", "wide", "", ["Hasta 12 metros lineales", "Incluye instalación de electrodomésticos"]],
+                    ["Cocina con barra", "Incluye una barra adicional que puede utilizarse como desayunador o espacio para compartir.", 5500000, "f", "Desayunador", "ece4d6|d2b283|kitchen", "f34", 5, "", "", "wide", "", ["Hasta 5 metros lineales", "Incluye instalación de electrodomésticos y licorera"]],
+                    ["Cocina con isla", "Incorpora un módulo independiente en el centro de la cocina, ideal para ampliar el área de trabajo y compartir.", 7000000, "f", "Para compartir", "e8dfcf|d2b283|kitchen", "f35", 7, "", "", "wide", "", ["Hasta 7 metros lineales", "Incluye instalación de electrodomésticos"]]
                 ]
             },
             {
-                n: "Mesón", s: "Superficie de trabajo.", i: "🪨", cols: 3, o: [
+                mlx: 1, hid: 1, n: "Mesón", s: "Escoge el material del mesón de tu cocina. Su valor se suma al de la distribución que elegiste.", i: "🪨", o: [
                     ["Mesón en Cuarzo", "Resistente, elegante y de fácil limpieza.",
-                        3800000, "f", "Premium", "ece4d6|cdb48f|kitchen", "f36", "", "", "", "wide"],
+                        1000000, "ml", "Premium", "ece4d6|cdb48f|kitchen", "f36", "", "", "", "wide"],
                     ["Mesón en Granito", "Duradero y de excelente relación costo-beneficio.",
-                        2600000, "f", "Resistente", "e4ddd0|cdb48f|kitchen", "f37", "", "", "", "wide"],
-                    // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO). Material independiente del cuarzo.
-                    ["Mesón en Piedra Sinterizada", "Superficie de gran dureza y resistencia, de fabricación distinta al cuarzo.", 5200000, "f", "Alta resistencia", "e4ddd0|cdb48f|kitchen", "f38", "", "REF", "", "wide"],
-                    ["Mantener mesón existente", "Conservamos el mesón de acero inoxidable entregado por la constructora.",
-                        0, "f", "Sin costo", "e4ddd0|cdb48f|tile", "f39", "", "", "", "wide"]
+                        900000, "ml", "Resistente", "e4ddd0|cdb48f|kitchen", "f37", "", "", "", "wide"],
+                    ["Mesón en Piedra Sinterizada", "Superficie de gran dureza y resistencia, de fabricación distinta al cuarzo.", 1400000, "ml", "Alta resistencia", "e4ddd0|cdb48f|kitchen", "f38", "", "", "", "wide"],
+                    ["Mantener mesón existente", "Conservamos el mesón entregado por la constructora.",
+                        0, "f", "Sin costo", "e4ddd0|cdb48f|tile", "f39", "", "", "", "wide", "", ["Mesón de acero inoxidable"]]
                 ]
             },
             {
@@ -2302,48 +2317,41 @@ var S = [
         secs: [
             {
                 n: "Habitación principal",
-                s: "Elige el diseño de clóset que más se adapte.",
+                s: "Elige el diseño de closet que mejor se adapte a tu espacio.",
                 i: "🚪",
                 // Posición 9 de cada opción = nombre que se usa en el resumen y en WhatsApp (para distinguirla de otras con el mismo nombre).
-                // PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO) en las 4: el precio 0 es un marcador; faltan las tarifas reales.
+                // o[11] = "desde": el precio mostrado es un MÍNIMO de partida ("Desde $X"); el valor real se define con el diseño.
                 o: [
-                    ["Closet tradicional doble cuerpo", "Closet de piso a techo, diseñado para ofrecer máximo almacenamiento y separar de manera organizada los espacios de cada integrante de la pareja.", 4200000, "f", "Máximo almacenamiento", "e9dfcc|cdb48f|closet", "f40", "", "REF", "Habitación principal – Closet tradicional doble cuerpo", "wide"],
-                    ["Closet tipo nido", "Diseñado para aprovechar espacios pequeños, con una distribución funcional y un diseño moderno que llega de piso a techo.", 3000000, "f", "Espacios pequeños", "ece4d6|cdb48f|closet", "f41", "", "REF", "Habitación principal – Closet tipo nido", "wide"],
-                    ["Walk-in closet", "Espacio tipo vestidor que permite organizar la ropa, zapatos y accesorios con áreas independientes, aprovechando al máximo la distribución y facilitando el acceso a cada elemento.", 5500000, "f", "Tipo vestidor", "d9c4a0|b9a98a|closet,led", "f42", "", "REF", "Habitación principal – Walk-in closet", "wide"],
-                    ["Diseño personalizado", "Permite que nuestro especialista te proponga un diseño premium, adaptado a tus necesidades y dimensiones, aprovechando al máximo cada espacio.", 7500000, "f", "Diseño premium", "d8d0c4|b9a98a|closet,plant", "f43", "", "REF", "Habitación principal – Diseño personalizado", "wide"]
+                    ["Closet tradicional doble cuerpo", "Closet de piso a techo, diseñado para ofrecer máximo almacenamiento y separar de manera organizada los espacios de cada integrante de la pareja.", 5800000, "f", "Máximo almacenamiento", "e9dfcc|cdb48f|closet", "f40", "", "", "Habitación principal – Closet tradicional doble cuerpo", "wide"],
+                    ["Closet tipo nido", "Diseñado para aprovechar espacios pequeños, con una distribución funcional y un diseño moderno que llega de piso a techo.", 6500000, "f", "Espacios pequeños", "ece4d6|cdb48f|closet", "f41", "", "", "Habitación principal – Closet tipo nido", "wide"],
+                    ["Walk-in closet", "Espacio tipo vestidor que permite organizar la ropa, zapatos y accesorios con áreas independientes, aprovechando al máximo la distribución y facilitando el acceso a cada elemento.", 10000000, "f", "Tipo vestidor", "d9c4a0|b9a98a|closet,led", "f42", "", "", "Habitación principal – Walk-in closet", "wide", "desde"],
+                    ["Diseño personalizado", "Nuestro arquitecto o ingeniero escuchará tus ideas y, con base en ellas, hará el diseño para que lo apruebes y recibas tu precio real.", 5800000, "f", "Diseño premium", "d8d0c4|b9a98a|closet,plant", "f43", "", "", "Habitación principal – Diseño personalizado", "wide", "desde", ["Apruebas el diseño antes del precio final"]]
                 ]
             },
             {
                 n: "Habitaciones secundarias",
-                s: "Soluciones para cada habitación secundaria (la principal se elige arriba).",
+                s: "Elige el closet de cada habitación secundaria.",
                 i: "🛏️",
-                // Se cobra por habitación secundaria (habitaciones − 1), igual que antes. PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO) en las 3.
-                o: [
-                    ["Closet tradicional", "Closet funcional para organizar ropa y accesorios, adaptado al espacio disponible de la habitación.", 2200000, "hab", "Funcional", "e9dfcc|cdb48f|closet", "f44", "", "REF", "Habitaciones secundarias – Closet tradicional", "wide"],
-                    ["Mueble superior para maletero y closet tradicional", "Combina un closet convencional con un módulo superior tipo maletero para aprovechar la altura y aumentar la capacidad de almacenamiento.", 2900000, "hab", "Más capacidad", "ece4d6|cdb48f|closet", "f45", "", "REF", "Habitaciones secundarias – Maletero y closet tradicional", "wide"],
-                    ["Closet modular integrado con escritorio o mesa de noche", "Diseño multifuncional que integra almacenamiento con un escritorio o mesa de noche, ideal para aprovechar mejor los espacios de habitaciones secundarias.", 3400000, "hab", "Multifuncional", "dfe6d3|cdb48f|closet,plant", "f46", "", "REF", "Habitaciones secundarias – Closet modular con escritorio o mesa de noche", "wide"]
-                ]
-            },
-            {
-                n: "Walk-in Closet / Vestidor",
-                s: "Convierte una habitación en un espacio tipo boutique.",
-                i: "👗",
                 opt: 1,
+                mq: 1,
+                mqw: ["closet", "closets"],
+                mqmax: "hab",
                 o: [
-                    ["Abierto tipo boutique", "Diseño abierto, elegante y de fácil acceso.",
-                        5500000, "f", "Elegante", "d9c4a0|b9a98a|closet", "f42", "", "", "", "wide"],
-                    ["Cerrado con vidrio", "Puertas en vidrio, orden y sofisticación.",
-                        6800000, "f", "Sofisticado", "cfc7bb|b9a98a|closet,led", "f47", "", "", "", "wide"]
+                    ["Closet tradicional", "Closet funcional para organizar ropa y accesorios, adaptado al espacio disponible de la habitación.", 2500000, "f", "Funcional", "e9dfcc|cdb48f|closet", "f44", "", "", "Habitaciones secundarias – Closet tradicional", "wide"],
+                    ["Mueble superior para maletero y closet tradicional", "Combina un closet convencional con un módulo superior tipo maletero para aprovechar la altura y aumentar la capacidad de almacenamiento.", 3300000, "f", "Más capacidad", "ece4d6|cdb48f|closet", "f45", "", "", "Habitaciones secundarias – Maletero y closet tradicional", "wide"],
+                    ["Closet modular integrado con escritorio o mesa de noche", "Diseño multifuncional que integra almacenamiento con un escritorio o mesa de noche, ideal para aprovechar mejor los espacios de habitaciones secundarias.", 3900000, "f", "Multifuncional", "dfe6d3|cdb48f|closet,plant", "f46", "", "", "Habitaciones secundarias – Closet modular con escritorio o mesa de noche", "wide"],
+                    ["Diseño personalizado", "Nuestro arquitecto o ingeniero escuchará tus ideas y, con base en ellas, hará el diseño de closet para que lo apruebes.", 0, "f", "Diseño premium", "d8d0c4|b9a98a|closet,plant", "f66", "", "DIS", "Habitaciones secundarias – Diseño personalizado", "wide", "", ["Precio definido en la videoconferencia", "Apruebas el diseño antes del precio final"]]
                 ]
             },
             {
-                // Una sola opción. opt = se puede quitar tocándola de nuevo (así el cliente puede no incluirla). PRECIO DE REFERENCIA PROVISIONAL (mercado Bogotá, dic-2026; reemplazar por la tarifa real de INNOVAPRO).
+                // Una sola opción. opt = se puede quitar tocándola de nuevo (así el cliente puede no incluirla).
+                // puerta → precio por puerta × (habitaciones cerradas + baños).
                 n: "Puertas interiores de habitaciones y baños",
                 s: "Selecciona la renovación de las puertas interiores de tu vivienda, correspondientes a habitaciones y áreas de baño.",
                 i: "🚪",
                 opt: 1,
                 o: [
-                    ["Renovación de puertas interiores en melamina RH", "Renovación de las puertas de habitaciones y baños en melamina RH, con estructura semimaciza y acabado entamborado.", 3200000, "f", "Melamina RH", "e9dfcc|cdb48f|door", "f48", "", "REF", "", "wide"]
+                    ["Renovación de puertas interiores en melamina RH", "Renovación de las puertas de habitaciones y baños en melamina RH, con estructura semimaciza y acabado entamborado.", 950000, "puerta", "Melamina RH", "e9dfcc|cdb48f|door", "f48", "", "", "", "wide", "", ["Valor por puerta: $950.000", "Cantidad según tus habitaciones y baños"]]
                 ]
             },
             {
@@ -2354,9 +2362,9 @@ var S = [
                 i: "💧",
                 opt: 1,
                 o: [
-                    ["Puerta corrediza", "Ideal para optimizar el espacio y facilitar el acceso a la zona de ropas.", 1400000, "f", "Optimiza el espacio", "e4ddd0|cdb48f|door", "f49", "", "REF", "Zona húmeda – Puerta corrediza", "wide"],
-                    ["Puerta acordeón", "Solución práctica que ocupa poco espacio al abrirse.", 550000, "f", "Ocupa poco espacio", "ece4d6|cdb48f|door", "f50", "", "REF", "Zona húmeda – Puerta acordeón", "wide"],
-                    ["Diseño personalizado", "Diseño especial adaptado a las dimensiones y necesidades de tu zona húmeda.", 2000000, "f", "A tu medida", "e9dfcc|cdb48f|door", "", "", "REF", "Zona húmeda – Puerta de diseño personalizado"]
+                    ["Puerta corrediza", "Ideal para optimizar el espacio y facilitar el acceso a la zona de ropas.", 1500000, "f", "Optimiza el espacio", "e4ddd0|cdb48f|door", "f49", "", "", "Zona húmeda – Puerta corrediza", "wide"],
+                    ["Puerta acordeón", "Solución práctica que ocupa poco espacio al abrirse.", 1500000, "f", "Ocupa poco espacio", "ece4d6|cdb48f|door", "f50", "", "", "Zona húmeda – Puerta acordeón", "wide"],
+                    ["Diseño personalizado", "Diseño especial adaptado a las dimensiones y necesidades de tu zona húmeda.", 1500000, "f", "A tu medida", "e9dfcc|cdb48f|door", "", "", "", "Zona húmeda – Puerta de diseño personalizado"]
                 ]
             },
             {
@@ -2366,8 +2374,8 @@ var S = [
                 opt: 1,
                 cols: 3,
                 o: [
-                    ["Mueble tradicional de fregadero", "Mueble inferior con puerta para el fregadero o poceta de lavado, práctico y funcional para tu zona húmeda.", 1200000, "f", "", "e4ddd0|d8cdb8|vanity", "f51", "", "REF", "Zona húmeda – Mueble tradicional de fregadero", "full"],
-                    ["Diseño personalizado", "Mueble diseñado a la medida de tu zona húmeda. El diseño dependerá de los electrodomésticos que indiques en el punto 7.", 2400000, "f", "", "e4ddd0|d8cdb8|closet,plant", "f52", "", "REF", "Zona húmeda – Mueble de diseño personalizado", "full"]
+                    ["Mueble tradicional de fregadero", "Mueble inferior con puerta para el fregadero o poceta de lavado, práctico y funcional para tu zona húmeda.", 800000, "f", "", "e4ddd0|d8cdb8|vanity", "f51", "", "", "Zona húmeda – Mueble tradicional de fregadero", "full"],
+                    ["Diseño personalizado", "Mueble diseñado a la medida de tu zona húmeda. El diseño dependerá de los electrodomésticos que indiques más abajo, en esta misma etapa.", 1000000, "f", "", "e4ddd0|d8cdb8|closet,plant", "f52", "", "", "Zona húmeda – Mueble de diseño personalizado", "full", "desde", ["Apruebas el diseño antes del precio final"]]
                 ]
             },
             {
@@ -2403,8 +2411,8 @@ var S = [
                 opt: 1,
                 cols: 3,
                 o: [
-                    ["Iluminación tipo riel con spot", "Rieles con luces direccionables, ideales para dar ambiente y resaltar zonas de la sala, el comedor o la cocina.", 2100000, "f", "Versátil", "e9dfcc|cdb48f|led", "f53", "", "REF", "Extras – Iluminación tipo riel con spot", "full"],
-                    ["Panel de incrustar", "Luces empotradas en el cielo raso para una iluminación limpia, uniforme y moderna. Va incluido en tu techo en drywall, sin costo adicional.", 0, "f", "Moderna", "e9dfcc|cdb48f|led", "f54", "", "", "Extras – Panel de incrustar", "full"]
+                    ["Iluminación tipo riel con spot", "Rieles con luces direccionables, ideales para dar ambiente y resaltar zonas de la sala, el comedor o la cocina.", 400000, "f", "Versátil", "e9dfcc|cdb48f|led", "f53", "", "", "Extras – Iluminación tipo riel con spot", "full"],
+                    ["Panel de incrustar", "Luces empotradas en el cielo raso para una iluminación limpia, uniforme y moderna.", 0, "f", "Moderna", "e9dfcc|cdb48f|led", "f54", "", "", "Extras – Panel de incrustar", "full", "", ["Incluido en tu techo en drywall"]]
                 ]
             },
             {
@@ -2412,13 +2420,13 @@ var S = [
                 s: "Un punto de luz protagonista sobre tu barra.",
                 i: "🪔",
                 opt: 1,
-                qty: 1,
+                mq: 1,
                 cols: 3,
                 o: [
-                    ["Lámpara colgante dorada de esferas", "Tres esferas doradas calaladas que dejan pasar una luz cálida y decorativa. Disponible con base redonda o lineal.", 680000, "f", "Elegante", "e9dfcc|cdb48f|led", "f55", "", "REF", "Extras – Lámpara colgante dorada de esferas", "full"],
-                    ["Lámpara colgante rústica en cuerda", "Tres pantallas en metal calado con detalles en cuerda natural y base lineal, para un ambiente cálido y acogedor.", 520000, "f", "Rústica", "e9dfcc|cdb48f|led", "f56", "", "REF", "Extras – Lámpara colgante rústica en cuerda", "full"],
-                    ["Lámpara colgante de triángulos en madera", "Tres piezas geométricas en madera sobre base redonda, compatibles con bombillos LED, para un aire moderno y cálido.", 760000, "f", "Geométrica", "e9dfcc|cdb48f|led", "f57", "", "REF", "Extras – Lámpara colgante de triángulos en madera", "full"],
-                    ["Lámpara colgante para la barra", "Lámpara colgante instalada sobre la barra de la cocina, para darle carácter y calidez a este espacio.", 450000, "f", "Protagonista", "e9dfcc|cdb48f|led,sofa", "f58", "", "REF", "Extras – Lámpara colgante para la barra", "full"]
+                    ["Lámpara colgante dorada de esferas", "Esferas doradas calaladas que dejan pasar una luz cálida y decorativa.", 350000, "f", "Elegante", "e9dfcc|cdb48f|led", "f55", "", "", "Extras – Lámpara colgante dorada de esferas", "full", "", ["Tres esferas doradas", "Base redonda o lineal"]],
+                    ["Lámpara colgante rústica en cuerda", "Pantallas en metal calado con detalles en cuerda natural, para un ambiente cálido y acogedor.", 350000, "f", "Rústica", "e9dfcc|cdb48f|led", "f56", "", "", "Extras – Lámpara colgante rústica en cuerda", "full", "", ["Tres pantallas en metal calado", "Base lineal"]],
+                    ["Lámpara colgante de triángulos en madera", "Piezas geométricas en madera para un aire moderno y cálido.", 350000, "f", "Geométrica", "e9dfcc|cdb48f|led", "f57", "", "", "Extras – Lámpara colgante de triángulos en madera", "full", "", ["Tres piezas en madera", "Base redonda · bombillos LED"]],
+                    ["Lámpara colgante para la barra", "Lámpara colgante instalada sobre la barra de la cocina, para darle carácter y calidez a este espacio.", 350000, "f", "Protagonista", "e9dfcc|cdb48f|led,sofa", "f58", "", "", "Extras – Lámpara colgante para la barra", "full"]
                 ]
             },
             {
@@ -2429,8 +2437,8 @@ var S = [
                 opt: 1,
                 cols: 3,
                 o: [
-                    ["Mueble de TV", "Mueble para el televisor, sencillo y funcional, que organiza y le da orden a tu sala.", 1600000, "f", "Sencillo y funcional", "e9dfcc|cdb48f|sofa", "f59", "", "REF", "Extras – Mueble de TV", "full"],
-                    ["Centro de entretenimiento", "Mueble completo para el televisor con almacenamiento, repisas y espacios decorativos, diseñado a la medida de tu sala.", 3800000, "f", "A la medida", "e9dfcc|cdb48f|sofa,led", "f60", "", "REF", "Extras – Centro de entretenimiento", "full"]
+                    ["Mueble de TV", "Mueble para el televisor, sencillo y funcional, que organiza y le da orden a tu sala.", 3500000, "f", "Sencillo y funcional", "e9dfcc|cdb48f|sofa", "f59", "", "", "Extras – Mueble de TV", "full", "", ["Largo máximo: 2,5 metros"]],
+                    ["Centro de entretenimiento", "Mueble completo para el televisor con almacenamiento, repisas y espacios decorativos, diseñado a la medida de tu sala.", 4500000, "f", "A la medida", "e9dfcc|cdb48f|sofa,led", "f60", "", "", "Extras – Centro de entretenimiento", "full"]
                 ]
             },
             {
@@ -2440,7 +2448,7 @@ var S = [
                 opt: 1,
                 cols: 3,
                 o: [
-                    ["Licorera o bar", "Mueble para guardar y exhibir botellas y copas, un toque de elegancia para tu sala o comedor.", 2900000, "f", "Elegante", "e9dfcc|cdb48f|closet,plant", "f61", "", "REF", "Extras – Licorera o bar", "full"]
+                    ["Licorera o bar", "Mueble para guardar y exhibir botellas y copas, un toque de elegancia para tu sala o comedor.", 2000000, "f", "Elegante", "e9dfcc|cdb48f|closet,plant", "f61", "", "", "Extras – Licorera o bar", "full"]
                 ]
             },
             {
@@ -2450,7 +2458,7 @@ var S = [
                 opt: 1,
                 cols: 3,
                 o: [
-                    ["Recibidor", "Mueble de entrada para dejar llaves, bolsos y zapatos, que organiza la llegada a tu hogar.", 1500000, "f", "Bienvenida", "e9dfcc|cdb48f|door,plant", "f62", "", "REF", "Extras – Recibidor", "full"]
+                    ["Recibidor", "Mueble de entrada para dejar llaves, bolsos y zapatos, que organiza la llegada a tu hogar.", 1200000, "f", "Bienvenida", "e9dfcc|cdb48f|door,plant", "f62", "", "", "Extras – Recibidor", "full"]
                 ]
             },
             {
@@ -2460,7 +2468,7 @@ var S = [
                 opt: 1,
                 cols: 3,
                 o: [
-                    ["Biblioteca", "Mueble con repisas y espacios abiertos para exhibir libros, plantas y objetos decorativos.", 4500000, "f", "Decorativa", "e9dfcc|cdb48f|closet,plant", "f63", "", "REF", "Extras – Biblioteca", "full"]
+                    ["Biblioteca", "Mueble con repisas y espacios abiertos para exhibir libros, plantas y objetos decorativos.", 4000000, "f", "Decorativa", "e9dfcc|cdb48f|closet,plant", "f63", "", "", "Extras – Biblioteca", "full", "", ["Largo máximo: 3 metros"]]
                 ]
             },
             {
@@ -2470,7 +2478,7 @@ var S = [
                 opt: 1,
                 cols: 3,
                 o: [
-                    ["Espacio de estudio", "Escritorio o superficie de trabajo integrada, pensada para estudiar o trabajar desde casa.", 2300000, "f", "Trabajo en casa", "e9dfcc|cdb48f|plank,led", "f64", "", "REF", "Extras – Espacio de estudio", "full"]
+                    ["Espacio de estudio", "Escritorio o superficie de trabajo integrada, pensada para estudiar o trabajar desde casa.", 6500000, "f", "Trabajo en casa", "e9dfcc|cdb48f|plank,led", "f64", "", "", "Extras – Espacio de estudio", "full", "desde", ["El precio varía según el detalle del diseño"]]
                 ]
             }
         ]
@@ -2517,6 +2525,8 @@ var INFO = {};
 var OTX = {};
 // QTY: cantidad elegida en las secciones con selector de cantidad (qty: 1), p. ej. lámparas de la barra. QTY["paso-sección"] = número (1 por defecto).
 var QTY = {};
+// MQ: cantidad por tarjeta en las secciones mq (lámparas de la barra): MQ["paso-sección-opción"] = 0 a 10. Se pueden elegir varias tarjetas y varias unidades de cada una.
+var MQ = {};
 
 var SAVED = {};
 
@@ -2596,7 +2606,7 @@ function line(o) {
     // o[7] = guardaescobas incluido (COP/m²), solo en pisos nuevos; se suma al precio del piso, sin cobrarse aparte.
     // priv → precio × m² de ÁREA PRIVADA (p. ej. Cielo Raso Plano en Drywall).
     // piso → precio × (área privada − 3 m² por cada baño), mínimo 0 (p. ej. Cerámica Estándar: los baños llevan su propio enchape). Ya incluye el guardaescobas: no suma o[7].
-    return o[3] === "piso" ? o[2] * Math.max(s.priv - s.ban * 3, 0) : o[3] === "priv" ? o[2] * s.priv : o[3] === "m2" ? (o[2] + (o[7] || 0)) * s.m2 : o[3] === "ban" ? o[2] * s.ban : o[3] === "hab" ? o[2] * Math.max(s.hab - 1, 0) : o[2];
+    return o[3] === "puerta" ? o[2] * (s.hab + s.ban) : o[3] === "piso" ? o[2] * Math.max(s.priv - s.ban * 3, 0) : o[3] === "priv" ? o[2] * s.priv : o[3] === "m2" ? (o[2] + (o[7] || 0)) * s.m2 : o[3] === "ban" ? o[2] * s.ban : o[3] === "hab" ? o[2] * Math.max(s.hab - 1, 0) : o[2];
 }
 
 // sub(i) = subtotal del paso i: suma el precio de lo elegido en cada sección (ignorando las que "no aplican").
@@ -2622,15 +2632,84 @@ function encPrice(i, o) {
         return 0;
     return (k === 0 ? ENC.cab * o[2] : ENC.comp * (o[7] || 0)) * q().ban;
 }
+// mlSel(paso) = metros lineales máximos de la distribución de cocina elegida (o[7] de la distribución; 0 si no eligió o si es "Mantener existente").
+function mlSel(i) {
+    var a = S[i].secs[0], k = sel[i][0];
+    return a.ml && k > -1 ? (a.o[k][7] || 0) : 0;
+}
+// mlPrice(paso, mesón) = precio por ml del mesón (o[2]) × ml de la distribución elegida. El mesón existente vale 0.
+function mlPrice(i, o) {
+    return o && o[3] === "ml" ? o[2] * mlSel(i) : line(o);
+}
 function lineQ(i, j) {
     var c = S[i].secs[j];
     // alc: el alcance del enchape no cobra por sí solo (su valor se suma al material). suma: material + valor del alcance elegido.
     if (c.alc)
         return 0;
-    return (c.suma ? encPrice(i, c.o[eff(i, j)]) : line(c.o[eff(i, j)])) * (c.qty ? qn(i, j) : 1);
+    if (c.mq)
+        return mqItems(i, j).reduce(function (t, x) { return t + x.o[2] * x.n; }, 0);
+    return (c.suma ? encPrice(i, c.o[eff(i, j)]) : c.mlx ? mlPrice(i, c.o[eff(i, j)]) : line(c.o[eff(i, j)])) * (c.qty ? qn(i, j) : 1);
+}
+// mqn(paso, sección, opción) = unidades elegidas de esa tarjeta (0 a 10). mqItems(paso, sección) = lista de {o, n} de las tarjetas con al menos una unidad.
+function mqn(i, j, k) {
+    var n = Math.floor(+MQ[i + "-" + j + "-" + k]);
+    return n >= 1 && n <= 10 ? n : 0;
+}
+// mqMax(paso, sección) = máximo de unidades en total: en closets secundarios es habitaciones − 1; en lámparas, sin tope (10 por tarjeta).
+function mqMax(i, j) {
+    return S[i].secs[j].mqmax === "hab" ? Math.max(q().hab - 1, 0) : 99;
+}
+function mqItems(i, j) {
+    // Si el cliente cambió el número de habitaciones y ahora hay más unidades que el máximo, se recortan desde la última tarjeta.
+    var mx = mqMax(i, j), tot = 0, c = S[i].secs[j];
+    c.o.forEach(function (o, k) { tot += mqn(i, j, k); });
+    for (var k = c.o.length - 1; tot > mx && k >= 0; k--) {
+        var n = mqn(i, j, k), d = Math.min(n, tot - mx);
+        if (d > 0) {
+            MQ[i + "-" + j + "-" + k] = n - d;
+            tot -= d;
+        }
+    }
+    var r = [];
+    S[i].secs[j].o.forEach(function (o, k) {
+        var n = mqn(i, j, k);
+        if (n > 0)
+            r.push({ o: o, n: n, k: k });
+    });
+    return r;
+}
+// mqSet(sección, opción, ±1): suma o resta una unidad de esa tarjeta y deja sel[paso][sección] apuntando a la primera tarjeta elegida (-1 si no hay ninguna).
+function mqSet(j, k, d) {
+    var i = cur - 1, n = Math.max(0, Math.min(10, mqn(i, j, k) + d)), tot = 0;
+    MQNOTE = "";
+    S[i].secs[j].o.forEach(function (o, kk) { tot += kk === k ? 0 : mqn(i, j, kk); });
+    if (d > 0 && tot + n > mqMax(i, j)) {
+        // Al llegar al máximo, sumar en otra tarjeta mueve una unidad desde la primera otra tarjeta que tenga (cambiar de opción sin pasar por cero).
+        var from = -1;
+        S[i].secs[j].o.forEach(function (o, kk) { if (from < 0 && kk !== k && mqn(i, j, kk) > 0) from = kk; });
+        if (from < 0 || n >= 10)
+            return;
+        MQ[i + "-" + j + "-" + from] = mqn(i, j, from) - 1;
+        MQNOTE = "Cambiamos tu elección: solo tienes " + mqMax(i, j) + (mqMax(i, j) === 1 ? " habitación secundaria." : " habitaciones secundarias.");
+        n = mqn(i, j, k) + 1;
+    }
+    MQ[i + "-" + j + "-" + k] = n;
+    SKIP[i] = false;
+    var it = mqItems(i, j);
+    sel[i][j] = it.length ? it[0].k : -1;
+    PREPERR = false;
+    render();
+    var e = document.querySelector('.mqs[data-j="' + j + '"][data-k="' + k + '"] button[data-d="' + d + '"]');
+    if (e && !e.disabled)
+        e.focus({ preventScroll: true });
 }
 // Texto que se agrega al nombre de la opción cuando la cantidad es mayor a 1: " (x2)".
 function qs(i, j) {
+    var oo = eff(i, j) > -1 ? S[i].secs[j].o[eff(i, j)] : null;
+    if (oo && oo[3] === "puerta") {
+        var np = q().hab + q().ban;
+        return " (" + np + (np === 1 ? " puerta" : " puertas") + " × " + cop(oo[2]) + ")";
+    }
     return S[i].secs[j].qty && qn(i, j) > 1 ? " (x" + qn(i, j) + ")" : "";
 }
 // qty(sección, ±1): cambia la cantidad de la sección actual.
@@ -2655,12 +2734,11 @@ function total() {
 // REGLAS DE DEPENDENCIA. off(paso, sección) devuelve true cuando una sección NO aplica:
 //   · Pisos → la pregunta de preparación de superficie solo aplica si se eligió un piso nuevo (no "Mantener Piso Existente").
 //   · Baños → el tipo de superficie solo aplica si ya eligió "Solo en la cabina" o "Enchape completo" (no con "Mantener enchape existente").
-//   · Carpintería → el walk-in opcional no aplica si la habitación principal ya es "Walk-in closet".
 // Para agregar otra regla, añade otra condición con "||".
-// REGLAS: la preparación de superficie solo aplica con piso nuevo; el walk-in opcional no se combina con el "Walk-in closet" de la habitación principal
+// REGLAS: la preparación de superficie solo aplica con piso nuevo; el tipo de superficie del baño solo con enchape
 function off(i, j) {
     var k = S[i].k;
-    return (k === "Pisos" && j === 1 && sel[i][0] < 1) || (k === "Carpintería" && j === 2 && sel[i][0] === 2) || (k === "Baños" && j === 1 && (sel[i][0] < 0 || sel[i][0] === 2));
+    return (k === "Pisos" && j === 1 && sel[i][0] < 1) || (k === "Baños" && j === 1 && (sel[i][0] < 0 || sel[i][0] === 2)) || (k === "Cocina" && j === 1 && sel[i][0] === 2);
 }
 
 // eff(paso, sección) = opción realmente válida: -1 (ninguna) si la sección no aplica; si no, la elegida.
@@ -2730,12 +2808,31 @@ function priceTag(o, c) {
     // Alcance del enchape: sin cifra; el precio aparece al escoger el material.
     if (c && c.alc && !/^Mantener/.test(o[0]))
         return '<div class="pr z"><small>Valor estimado</small><span class="zv">Depende del material que escojas</span></div>';
-    var v = c && c.suma ? encPrice(cur - 1, o) : line(o);
+    // Mesón: depende de la distribución de cocina elegida (precio por ml × ml máximos de esa distribución).
+    if (c && c.mlx && o[3] === "ml") {
+        var dk = sel[cur - 1][0];
+        if (dk < 0)
+            return '<div class="pr z"><small>Valor estimado</small><span class="zv">Depende de la distribución que elijas</span></div>';
+        // "Mantener existente" (sin ml): el mesón no tiene costo, se conserva el actual.
+        if (!mlSel(cur - 1))
+            return '<div class="pr z"><small>Valor estimado</small><span class="zv">Se conserva el actual</span></div>';
+    }
+    var v = c && c.suma ? encPrice(cur - 1, o) : c && c.mlx ? mlPrice(cur - 1, o) : line(o);
+    // Puertas: muestra la cantidad y el valor por puerta junto al total.
+    if (o[3] === "puerta" && v > 0) {
+        var np = q().hab + q().ban;
+        return '<div class="pr"><small>' + np + (np === 1 ? " puerta" : " puertas") + ' × ' + cop(o[2]) + ' c/u</small><b><i class="cu">$</i><i class="nu">' + cop(v).slice(1) + '</i><em class="cc">COP</em></b></div>';
+    }
     if (v > 0)
-        return '<div class="pr"><small>Valor estimado</small><b><i class="cu">$</i><i class="nu">' + cop(v).slice(1) + '</i><em class="cc">COP</em></b></div>';
+        return '<div class="pr"><small>' + (o[11] === "desde" ? "Desde" : "Valor estimado") + '</small><b><i class="cu">$</i><i class="nu">' + cop(v).slice(1) + '</i><em class="cc">COP</em></b>' + (o[11] === "desde" ? '<small style="display:block;margin-top:2px;font-size:12.5px;line-height:1.3;color:inherit;opacity:.85">en adelante, según tu diseño</small>' : '') + '</div>';
+    if (o[8] === "DIS")
+        return '<div class="pr z"><small>Valor estimado</small><span class="zv">Se define en la videoconferencia, al aprobar el diseño</span></div>';
     if (o[8] === "OTRO")
         return '<div class="pr z"><small>Valor estimado</small><span class="zv">Se cotiza contigo</span></div>';
-    if (/^(Mantener|Instalación sobre Piso Existente|Techo en concreto|Panel de incrustar)/.test(o[0]))
+    // Pocetas: su valor está incluido en el mueble inferior.
+    if (/^Poceta/.test(o[0]) && !line(o))
+        return '<div class="pr z"><small>Valor estimado</small><span class="zv">Incluida en el mueble inferior</span></div>';
+    if (/^(Mantener|Cabina sin nicho|Instalación sobre Piso Existente|Techo en concreto|Panel de incrustar)/.test(o[0]))
         return '<div class="pr z"><small>Valor estimado</small><span class="zv">Sin costo adicional</span></div>';
     return "";
 }
@@ -2746,6 +2843,8 @@ function pick(j, k) {
     if (off(cur - 1, j))
         return;
     var c = S[cur - 1].secs[j];
+    if (c.mq)
+        return;
     SKIP[cur - 1] = false;
     sel[cur - 1][j] = (c.opt && sel[cur - 1][j] === k) ? -1 : k;
     // La preparación queda asociada al material: si el cliente vuelve a "Mantener Piso Existente", se borra su respuesta.
@@ -2929,13 +3028,13 @@ function stepV() {
             (dis ? ' · No aplica con tu selección actual.' : '') +
             '</p>' +
             (need ? '<p class="needmsg">⚠️ Selecciona una alternativa para continuar.</p>' : '') +
-            '</div></div><div class="og' + (c.cols === 3 ? ' g3' : '') + (c.o.length === 1 ? ' g1' : '') + '">' +
+            '</div></div>' + (c.mqmax ? mqInfo(cur - 1, j, dis) : '') + '<div class="og' + (c.cols === 3 ? ' g3' : '') + (c.o.length === 1 ? ' g1' : '') + '">' +
             c.o.map(function (o, k) {
-            var on = sel[cur - 1][j] === k && !dis && !SKIP[cur - 1];
+            var on = (c.mq ? mqn(cur - 1, j, k) > 0 : sel[cur - 1][j] === k) && !dis && !SKIP[cur - 1];
             return '<div class="oc' +
                 (on ? ' on' : '') +
                 '" ' +
-                (dis ? '' : 'onclick="pick(' + j + ',' + k + ')" tabindex="0" role="radio" aria-checked="' + on + '" onkeydown="kd(event,' + j + ',' + k + ')"') +
+                (dis || c.mq ? '' : 'onclick="pick(' + j + ',' + k + ')" tabindex="0" role="radio" aria-checked="' + on + '" onkeydown="kd(event,' + j + ',' + k + ')"') +
                 ' data-j="' +
                 j +
                 '" data-k="' +
@@ -2952,16 +3051,47 @@ function stepV() {
                 '</b><p>' +
                 o[1] +
                 '</p><button type="button" class="vm" tabindex="-1" onclick="vmTgl(event,this)">Ver más</button>' +
+                (o[12] ? '<ul class="fch">' + o[12].map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul>' : '') +
                 (o[4] ? '<span class="ch">' + o[4] + '</span>' : '') +
-                (c.qty ? priceTag(o, c).replace("Valor estimado", "Valor por lámpara") : priceTag(o, c)) +
+                (c.mq ? priceTag(o, c).replace("Valor estimado", "Valor por " + (c.mqw ? c.mqw[0] : "lámpara")) : priceTag(o, c)) +
+                (c.mq ? mqRow(cur - 1, j, k, o, dis) :
                 '<button type="button" class="add' + (on ? ' in' : '') + '" tabindex="-1"' + (dis ? ' disabled' : '') + '>' +
                 (dis ? 'No aplica' : on ? '✓ En el carrito' : 'Agregar<span class="al"> al carrito</span>') +
-                '</button></div></div>';
-        }).join("") + '</div>' + (c.qty ? qtyRow(cur - 1, j, dis) : '') + '</div>';
+                '</button>') +
+                '</div></div>';
+        }).join("") + '</div>' + (c.mq ? mqTotal(cur - 1, j, dis) : '') + '</div>';
     });
     return h + '</div>';
 }
 
+// mqRow(): selector de unidades de UNA tarjeta (0 = no la quiero). mqTotal(): resumen de la sección con todas las lámparas elegidas.
+function mqRow(i, j, k, o, dis) {
+    var n = mqn(i, j, k);
+    return '<div class="mqs" data-j="' + j + '" data-k="' + k + '"><button type="button" data-d="-1" aria-label="Una unidad menos de ' + esc(o[0]) + '" onclick="mqSet(' + j + ',' + k + ',-1)"' + (dis || n <= 0 ? ' disabled' : '') + '>−</button>' +
+        '<span aria-live="polite"><b>' + n + '</b> <i class="ul">' + (n === 1 ? 'unidad' : 'unidades') + '</i><i class="us">' + (n === 1 ? 'ud.' : 'uds.') + '</i></span>' +
+        '<button type="button" data-d="1" aria-label="Una unidad más de ' + esc(o[0]) + '" onclick="mqSet(' + j + ',' + k + ',1)"' + (dis || n >= 10 || (mqFull(i, j) && mqItems(i, j).every(function (x) { return x.k === k; })) ? ' disabled' : '') + '>+</button></div>';
+}
+// Aviso de la sección de closets secundarios: explica el cálculo con los datos del cliente, muestra cuántas habitaciones lleva y avisa si se cambió una elección.
+var MQNOTE = "";
+function mqInfo(i, j, dis) {
+    var hab = q().hab, mx = mqMax(i, j), u = dis || SKIP[i] ? 0 : mqItems(i, j).reduce(function (t, x) { return t + x.n; }, 0), t, cn = "";
+    if (mx === 0) {
+        t = 'Tu vivienda tiene <b>1 habitación</b> y es la principal, la que elegiste arriba. No tiene habitaciones secundarias.';
+    } else {
+        t = 'Tu vivienda tiene <b>' + hab + ' habitaciones</b>: 1 es la principal (la elegiste arriba) y <b>' + mx + (mx === 1 ? ' es secundaria' : ' son secundarias') + '</b>. Aquí eliges el closet de ' + (mx === 1 ? 'esa habitación' : 'cada habitación secundaria') + '.';
+        cn = '<div class="mqc' + (u >= mx ? ' ok' : '') + '">' + (u >= mx ? '✓ Ya elegiste el closet de ' + (mx === 1 ? 'tu habitación secundaria' : 'todas tus habitaciones secundarias') + '. Para cambiar, toca + en otra tarjeta.' : 'Habitaciones secundarias con closet: <b>' + u + ' de ' + mx + '</b>') + '</div>';
+    }
+    return '<div class="mqi" aria-live="polite"><p>' + t + '</p>' + cn + (MQNOTE ? '<p class="mqn">' + MQNOTE + '</p>' : '') + '</div>';
+}
+function mqFull(i, j) {
+    return mqItems(i, j).reduce(function (t, x) { return t + x.n; }, 0) >= mqMax(i, j);
+}
+function mqTotal(i, j, dis) {
+    var it = dis || SKIP[i] ? [] : mqItems(i, j), u = it.reduce(function (t, x) { return t + x.n; }, 0);
+    var c = S[i].secs[j], w = c.mqw || ["lámpara", "lámparas"], mx = mqMax(i, j);
+    return '<div class="qty mqt"><span class="ql">Tus ' + w[1] + '</span>' + (u ? '<span class="qt">' + u + ' ' + (u === 1 ? w[0] : w[1]) + ' = <b>' + cop(lineQ(i, j)) + '</b></span>' : '<span class="qt">' + (mx === 0 ? 'Tu vivienda no tiene habitaciones secundarias.' : (w[0] === 'lámpara' ? 'Elige cuántas quieres de cada una con los botones + y −.' : 'Elige cuántos quieres de cada tipo con los botones + y −.')) + '</span>') +
+'</div>';
+}
 // qtyRow(): selector de cantidad de una sección con qty (por defecto 1) y, si ya eligió una opción, el valor total.
 function qtyRow(i, j, dis) {
     var n = qn(i, j), k = sel[i][j], c = S[i].secs[j], tot = (k > -1 && !dis && !SKIP[i]) ? line(c.o[k]) * n : 0;
@@ -2984,22 +3114,34 @@ function nextV() {
     }).join("") + '</ol></div>';
 }
 
+// hayDesde(): true si el cliente eligió alguna opción con precio "desde" (mínimo de partida).
+function hayDesde() {
+    var r = false;
+    S.forEach(function (s, i) {
+        s.secs.forEach(function (c, j) {
+            if (eff(i, j) > -1 && c.o[eff(i, j)][11] === "desde")
+                r = true;
+        });
+    });
+    return r;
+}
+
 // sumV(): construye el HTML del resumen final: datos del proyecto, una fila por categoría, inversión estimada y botón de agendar.
 function sumV() {
     var t = total(), h = '<div class="card pad rh"><span class="ch" style="align-self:flex-start">¡Felicidades!</span><h2>Has configurado el lienzo de tu <em>próximo hogar 🌿</em></h2><p class="sub">Hemos preparado una estimación inicial basada en tus elecciones.</p>' +
         '<div class="inv" style="margin:4px 0 0"><span>Tu hogar soñado costaría alrededor de</span><big>' +
         cop(t) +
         ' <small style="font-size:14px">COP</small></big><span class="ch">🔒 Valor estimado</span></div>' +
-        '<p class="sub" style="margin:0">Este valor es una estimación basada en tus elecciones. El precio final se valida con el arquitecto en la videoconferencia.</p>' +
+        '<p class="sub" style="margin:0">Este valor es una estimación basada en tus elecciones. El precio final se valida con el arquitecto o ingeniero en la videoconferencia.' + (hayDesde() ? ' Incluye opciones marcadas "desde": su valor parte de ese mínimo y, de ahí en adelante, depende del diseño.' : '') + '</p>' +
         '<div class="cta">' +
                 '<div>' +
                 '<b style="font-size:17px">¡Agenda tu videoconferencia!</b>' +
-                '<small>Un arquitecto valida contigo tu precio y te muestra tu modelo 3D. Al agendar, te enviamos a <b>' + esc(D.mail) + '</b> el resumen completo de tu selección en PDF.</small>' +
+                '<small>Un arquitecto o ingeniero valida contigo tu precio y te muestra tu modelo 3D. Al agendar, te enviamos a <b>' + esc(D.mail) + '</b> el resumen completo de tu selección en PDF.</small>' +
                 '</div>' +
                 '<a href="' +
             wa() +
             '" onclick="save(\'3. Pidió videoconferencia\')" target="_blank" rel="noopener">📅 Confirmar y agendar mi videoconferencia</a></div>' +
-        '<div class="tip trio1">🛡️ Precio transparente · 🌱 Datos protegidos · 🧑‍💼 Un arquitecto te acompaña</div>' +
+        '<div class="tip trio1">🛡️ Precio transparente · 🌱 Datos protegidos · 🧑‍💼 Un arquitecto o ingeniero te acompaña</div>' +
         '<div class="tip">' +
                 '<b>Datos del proyecto</b> <button class="ch" onclick="edit()">✎ Editar</button>' +
                 '<br>' +
@@ -3031,6 +3173,16 @@ function sumV() {
             if (k < 0)
                 return;
             var o = c.o[k], nom = o[9] || o[0];
+            if (c.mq) {
+                mqItems(i, j).forEach(function (x) {
+                    lis += '<li><span class="sn">' + esc(c.n) + '</span>' + esc(x.o[0]) + (x.n > 1 ? ' (x' + x.n + ')' : '') + '</li>';
+                    if (fsrc(x.o)) {
+                        hayFoto = true;
+                        fotos += '<figure><div class="pi"><img alt="" loading="lazy" src="' + esc(fsrc(x.o)) + '"></div><figcaption>' + esc(x.o[0]) + '</figcaption></figure>';
+                    }
+                });
+                return;
+            }
             lis += '<li><span class="sn">' + esc(c.n) + '</span>' + esc(o[0]) + esc(qs(i, j)) + '</li>';
             if (fsrc(o)) {
                 hayFoto = true;
@@ -3046,7 +3198,7 @@ function sumV() {
     h += infoRows() + '</div></details>';
     return h +
         '<div class="nota"><span>ℹ️</span><div><b>Qué no incluye este estimado</b><ul class="exc">' +
-        '<li>Accesorios especiales de cocina, como esquina mágica, torno esquinero, botellero extraíble u otros similares. Si deseas agregar alguno, puedes indicárselo al especialista durante la videoconferencia.</li>' +
+        '<li>Accesorios especiales de cocina, como esquina mágica, torno esquinero, botellero extraíble u otros similares. Si deseas agregar alguno, puedes indicárselo al arquitecto o ingeniero durante la videoconferencia.</li>' +
         '<li>Puntos hidráulicos, sanitarios, eléctricos y de gas nuevos.</li>' +
         '<li>Cambio de tomas e interruptores.</li>' +
         '<li>Muros nuevos en drywall o mampostería.</li>' +
@@ -3262,14 +3414,23 @@ function msg() {
         "\n\n¡Muchas gracias! Quedo atento para coordinar la fecha y hora de mi videoconferencia. 😊";
 }
 
+// lbl(paso, opción): nombre de la opción para el mensaje; si la etiqueta ya empieza con el nombre del paso ("Extras – …") se quita para no repetirlo.
+function lbl(s, o) {
+    var t = o[9] || o[0];
+    return t.indexOf(s.k + " – ") === 0 ? t.slice(s.k.length + 3) : t;
+}
 // msgFull(): texto COMPLETO (datos, paquete con valores y total). Es lo que se guarda en la columna "paquete" de Clientes.
 function msgFull(pedida) {
     var l = [];
     S.forEach(function (s, i) {
         s.secs.forEach(function (c, j) {
-            if (eff(i, j) > -1) {
+            if (eff(i, j) > -1 && c.mq) {
+                mqItems(i, j).forEach(function (x) {
+                    l.push("• " + s.k + " – " + lbl(s, x.o) + (x.n > 1 ? " (x" + x.n + ")" : "") + (x.o[8] === "DIS" ? ": valor se define en la videoconferencia" : ": " + cop(x.o[2] * x.n)));
+                });
+            } else if (eff(i, j) > -1) {
                 var o = c.o[eff(i, j)];
-                l.push("• " + s.k + " – " + (o[9] || o[0]) + qs(i, j) + (lineQ(i, j) ? ": " + cop(lineQ(i, j)) : ""));
+                l.push("• " + s.k + " – " + lbl(s, o) + qs(i, j) + (lineQ(i, j) ? ": " + (o[11] === "desde" ? "desde " : "") + cop(lineQ(i, j)) + (o[11] === "desde" ? " en adelante, según el diseño" : "") : ""));
             }
         });
     });
@@ -3326,7 +3487,13 @@ function selLines() {
             var k = eff(i, j);
             if (k < 0 || c.info)
                 return;
-            r.push({ paso: s.k, seccion: c.n, opcion: c.o[k][0] + qs(i, j), valor: Math.round(lineQ(i, j)) });
+            if (c.mq) {
+                mqItems(i, j).forEach(function (x) {
+                    r.push({ paso: s.k, seccion: c.n, opcion: x.o[0] + (x.n > 1 ? " (x" + x.n + ")" : ""), valor: Math.round(x.o[2] * x.n) });
+                });
+                return;
+            }
+            r.push({ paso: s.k, seccion: c.n, opcion: c.o[k][0] + qs(i, j) + (c.o[k][11] === "desde" ? " (desde, en adelante según el diseño)" : ""), valor: Math.round(lineQ(i, j)) });
         });
     });
     return r;
@@ -3374,7 +3541,7 @@ window.addEventListener("online", function () {
 // save(etapa): envía los datos del prospecto a Google Sheets (si SHEETS_URL tiene valor).
 // Se llama en 2 momentos: al terminar el formulario y al llegar al resumen. Evita enviar dos veces lo mismo.
 function save(etapa) {
-    var key = etapa + JSON.stringify([D, q(), sel, ent, vis, INFO, OTX, QTY, SKIP, Math.max(MAXCUR, cur), !!($("chkn") || {}).checked]);
+    var key = etapa + JSON.stringify([D, q(), sel, ent, vis, INFO, OTX, QTY, MQ, SKIP, Math.max(MAXCUR, cur), !!($("chkn") || {}).checked]);
     if (SAVED[key])
         return;
     SAVED[key] = 1;
